@@ -30,12 +30,17 @@ public final class Arena {
 
     /** Test arenas land in arbitrary biomes (deserts never rain): force plains over the arena. */
     public static void rainyBiome(GameTestHelper helper) {
+        biome(helper, "minecraft:plains");
+    }
+
+    /** Forces the given biome over the arena. */
+    public static void biome(GameTestHelper helper, String biome) {
         var min = helper.absolutePos(BlockPos.ZERO);
         var max = helper.absolutePos(new BlockPos(8, 4, 8));
         var server = helper.getLevel().getServer();
         var source = server.createCommandSourceStack().withLevel(helper.getLevel()).withSuppressedOutput();
-        server.getCommands().performPrefixedCommand(source, String.format("fillbiome %d %d %d %d %d %d minecraft:plains",
+        server.getCommands().performPrefixedCommand(source, String.format("fillbiome %d %d %d %d %d %d %s",
             Math.min(min.getX(), max.getX()), min.getY() - 1, Math.min(min.getZ(), max.getZ()),
-            Math.max(min.getX(), max.getX()), max.getY() + 1, Math.max(min.getZ(), max.getZ())));
+            Math.max(min.getX(), max.getX()), max.getY() + 1, Math.max(min.getZ(), max.getZ()), biome));
     }
 }

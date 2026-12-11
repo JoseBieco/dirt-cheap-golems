@@ -53,6 +53,14 @@ public final class ModLanguageProvider extends LanguageProvider {
         add("message.dirtcheapgolems.basalt.not_yours", t("This golem isn't yours", "Este golem não é seu"));
         add("message.dirtcheapgolems.basalt.mode.follow", t("Following", "Seguindo"));
         add("message.dirtcheapgolems.basalt.mode.guard", t("Guarding", "Guardando"));
+        addEntityType(ModEntities.MOSS_GOLEM, t("Moss Golem", "Golem de Musgo"));
+        addItem(ModItems.MOSS_GOLEM_SPAWN_EGG, t("Moss Golem Spawn Egg", "Ovo Gerador de Golem de Musgo"));
+        addEntityType(ModEntities.COBBLESTONE_GOLEM, t("Cobblestone Golem", "Golem de Pedregulho"));
+        addItem(ModItems.COBBLESTONE_GOLEM_SPAWN_EGG, t("Cobblestone Golem Spawn Egg", "Ovo Gerador de Golem de Pedregulho"));
+        addEntityType(ModEntities.ICE_GOLEM, t("Ice Golem", "Golem de Gelo"));
+        addItem(ModItems.ICE_GOLEM_SPAWN_EGG, t("Ice Golem Spawn Egg", "Ovo Gerador de Golem de Gelo"));
+        addEntityType(ModEntities.SOUL_SAND_GOLEM, t("Soul Sand Golem", "Golem de Areia das Almas"));
+        addItem(ModItems.SOUL_SAND_GOLEM_SPAWN_EGG, t("Soul Sand Golem Spawn Egg", "Ovo Gerador de Golem de Areia das Almas"));
         addEntityType(ModEntities.FLINT_SHARD, t("Flint Shard", "Estilha\u00e7o de S\u00edlex"));
         addEntityType(ModEntities.SAND_BLAST, t("Sand Blast", "Rajada de Areia"));
         addEffect(ModEffects.SAND_IN_EYES, t("Sand in Eyes", "Areia nos Olhos"));

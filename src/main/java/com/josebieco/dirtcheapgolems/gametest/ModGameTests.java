@@ -30,7 +30,11 @@ public final class ModGameTests {
         NetherrackGolemTests.class,
         EndStoneGolemTests.class,
         GravelGolemTests.class,
-        BasaltGolemTests.class
+        BasaltGolemTests.class,
+        MossGolemTests.class,
+        CobblestoneGolemTests.class,
+        IceGolemTests.class,
+        SoulSandGolemTests.class
     );
 
     private static final DeferredRegister<Consumer<GameTestHelper>> FUNCTIONS =

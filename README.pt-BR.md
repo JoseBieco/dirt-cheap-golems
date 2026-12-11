@@ -4,11 +4,11 @@
 
 [English](README.md)
 
-> Transforme os blocos que ninguém quer (terra, areia, netherrack, cascalho, basalto, end stone) em pequenos golems servos. Eles trabalham, se desgastam, e você constrói mais.
+> Transforme os blocos que ninguém quer (terra, areia, netherrack, cascalho, basalto, end stone, musgo, pedregulho, neve, areia das almas) em pequenos golems servos. Eles trabalham, se desgastam, e você constrói mais.
 
-**Minecraft 26.3 · Forge 66.0.9 · v2.0.0**
+**Minecraft 26.3 · Forge 66.0.9 · v2.2.0**
 
-Todo mundo de sobrevivência acaba com baús cheios de terra, areia, netherrack, cascalho, basalto e pedra do End. O Dirt Cheap Golems dá um emprego a esses blocos: dois blocos e um núcleo barato viram um pequeno golem que cuida da plantação, defende ou ilumina a sua base. O porém: **os golems são descartáveis**. Eles se desgastam ao trabalhar, com o passar do tempo e quando o clima não ajuda, e por isso você sempre volta a precisar de mais blocos.
+Todo mundo de sobrevivência acaba com baús cheios de terra, areia, netherrack, cascalho, basalto, pedra do End, pedregulho, neve, musgo e areia das almas. O Dirt Cheap Golems dá um emprego a esses blocos: dois blocos e um núcleo barato viram um pequeno golem que cuida da plantação, defende, ilumina, desacelera, provoca ou vigia a sua base. O porém: **os golems são descartáveis**. Eles se desgastam ao trabalhar, com o passar do tempo e quando o clima não ajuda, e por isso você sempre volta a precisar de mais blocos.
 
 ---
 
@@ -44,6 +44,10 @@ O único item craftável do mod. É ele que dá vida a um pilar de blocos.
 | End Stone | Golem de End Stone |
 | Cascalho | Golem de Cascalho |
 | Basalto, Basalto Polido, Basalto Liso, Deepslate, Deepslate Lapidado (misturáveis) | Golem de Basalto |
+| Bloco de Musgo, Bloco de Musgo Pálido | Golem de Musgo |
+| Pedregulho, Pedregulho com Musgo, Pedra, Andesito, Diorito, Granito, Tufo (misturáveis) | Golem de Pedregulho |
+| Bloco de Neve, Gelo Compactado, Gelo Azul (misturáveis) | Golem de Gelo |
+| Areia das Almas, Terra das Almas (misturáveis) | Golem de Areia das Almas |
 
 ## Dando ordens aos golems
 
@@ -64,6 +68,22 @@ Comandos nunca consomem o núcleo. O vínculo fica na pilha de itens, então val
 ---
 
 ## Os golems
+
+**Resumo**
+
+| Golem | Papel | Efeito nos mobs hostis | Fraqueza |
+|---|---|---|---|
+| Terra | Colhe e replanta | nenhum | Chuva e água |
+| Areia | Torre parada | Lentidão II, Areia nos Olhos | nenhuma |
+| Netherrack | Luz ambulante, kamikaze | Dano de fogo, queimadura | Água e chuva (vira Pedra) |
+| End Stone | Voa e leva itens para um baú | nenhum | nenhuma |
+| Cascalho | Artilharia, salta e soterra | Lentidão I, soterrado em cascalho | nenhuma |
+| Basalto / Deepslate | Escudo do dono | Absorve os projéteis deles | nenhuma |
+| Musgo | Usa farinha de osso nas plantas | nenhum | Nether e biomas sem chuva |
+| Pedregulho | Tanque, atrai os mobs | Passam a mirar nele | Muito lento |
+| Gelo | Aura de lentidão, congela água | Lentidão II | Biomas quentes, fogo, lava |
+| Areia das Almas | Vigia parado | Brilho (visível através das paredes) | Luz do sol |
+
 
 ### Golem de Terra: o Lavrador
 
@@ -139,6 +159,38 @@ Ele **absorve projéteis de mobs hostis** que chegam a até 2,5 blocos. Custo po
 
 - **Ao desmoronar:** 50% de chance de dropar o **bloco de origem** (o de baixo do pilar).
 
+### Golem de Musgo: o Jardineiro
+
+Anda até plantações, mudas, caules, arbustos de frutas doces e cacau que ainda estão crescendo perto de casa e usa **farinha de osso** neles (uma planta a cada 3 segundos). Grama e flores ele deixa em paz, para a base não virar um campo florido.
+
+- **Desgaste:** 1 de integridade por farinha de osso.
+- **Fraqueza:** resseca (−1 por segundo) no Nether e em biomas onde nunca chove (deserto, savana, badlands).
+- **Ao desmoronar:** 50% de chance de dropar 1 Bloco de Musgo.
+
+### Golem de Pedregulho: o Provocador
+
+Um tanque lento e resistente (40 de vida, 6 de armadura). A cada segundo, mobs hostis a até 8 blocos que estão mirando outra coisa **passam a mirar nele**, tirando a atenção de jogadores e de outros golems. Ele nunca ataca. Chefes ignoram a provocação.
+
+- **Desgaste:** 1 de integridade por mob provocado, mais 1 por golpe corpo a corpo recebido.
+- **Fraqueza:** muito lento.
+- **Ao desmoronar:** 50% de chance de dropar 1 Pedregulho.
+
+### Golem de Gelo: o Congelador
+
+A cada segundo, dá **Lentidão II** por 3 segundos aos mobs hostis a até 5 blocos. Água parada sob os pés vira gelo fosco, como Passos Gelados.
+
+- **Desgaste:** 1 de integridade por pulso que pegou pelo menos um mob.
+- **Fraqueza:** derrete em biomas quentes (−1 por segundo: deserto, savana, badlands, Nether) e mais rápido pegando fogo ou na lava (−3 por segundo).
+- **Ao desmoronar:** 50% de chance de dropar 4 Bolas de Neve.
+
+### Golem de Areia das Almas: o Vigia
+
+Fica parado vigiando. A cada 2 segundos, mobs hostis a até 16 blocos ficam com **Brilho** por 5 segundos, e dá para vê-los através das paredes.
+
+- **Desgaste:** 1 de integridade por pulso que revelou pelo menos um mob.
+- **Fraqueza:** se desgasta sob o sol (−1 por segundo de dia sob céu aberto). Deixe-o debaixo de um teto.
+- **Ao desmoronar:** 50% de chance de dropar 1 Areia das Almas.
+
 ---
 
 ## Integridade: por que os golems não duram
@@ -166,6 +218,10 @@ Quais blocos criam cada golem é definido por tags de bloco, alteráveis por dat
 | `#dirtcheapgolems:materials/end_stone` | `end_stone` |
 | `#dirtcheapgolems:materials/gravel` | `gravel` |
 | `#dirtcheapgolems:materials/basalt` | `basalt`, `polished_basalt`, `smooth_basalt`, `deepslate`, `cobbled_deepslate` |
+| `#dirtcheapgolems:materials/moss` | `moss_block`, `pale_moss_block` |
+| `#dirtcheapgolems:materials/cobblestone` | `cobblestone`, `mossy_cobblestone`, `stone`, `andesite`, `diorite`, `granite`, `tuff` |
+| `#dirtcheapgolems:materials/ice` | `snow_block`, `packed_ice`, `blue_ice` |
+| `#dirtcheapgolems:materials/soul_sand` | `soul_sand`, `soul_soil` |
 
 ---
 
@@ -183,9 +239,7 @@ O Gradle precisa do JDK 21+ para iniciar; o build usa um toolchain Java 25 (baix
 
 **Rode `gradlew runData` antes de `runGameTestServer` sempre que um GameTest for criado ou renomeado.** Veja [`gametest/README.md`](src/main/java/com/josebieco/dirtcheapgolems/gametest/README.md) para entender como os testes são registrados.
 
-As texturas provisórias são geradas por `python tools/gen_textures.py`.
-
-Specs de design: [v1](docs/specs/2026-10-09-dirt-cheap-golems-design.md), [v2](docs/specs/2026-10-09-dirt-cheap-golems-v2-design.md)
+Os modelos e texturas dos golens e do núcleo são feitos no Blockbench (`art/*.bbmodel`); as rachaduras vêm de `python tools/gen_cracks.py`, as texturas dos ovos de `python tools/gen_spawn_egg.py` e o ícone de efeito de `python tools/gen_textures.py`.
 
 ## Autor
 

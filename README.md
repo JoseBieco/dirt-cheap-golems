@@ -4,11 +4,11 @@
 
 [Português (Brasil)](README.pt-BR.md)
 
-> Turn the blocks nobody wants (dirt, sand, netherrack, gravel, basalt, end stone) into tiny servant golems. They work hard, wear out, and you build more.
+> Turn the blocks nobody wants (dirt, sand, netherrack, gravel, basalt, end stone, moss, cobblestone, snow, soul sand) into tiny servant golems. They work hard, wear out, and you build more.
 
-**Minecraft 26.3 · Forge 66.0.9 · v2.0.0**
+**Minecraft 26.3 · Forge 66.0.9 · v2.2.0**
 
-Every survival world ends up with chests full of dirt, sand, netherrack, gravel, basalt and end stone. Dirt Cheap Golems gives those blocks a job: two blocks and a cheap core become a small golem that farms, defends or lights up your base. The catch: **golems are disposable**. They wear out as they work, as time passes and when the weather turns against them, so you keep coming back for more blocks.
+Every survival world ends up with chests full of dirt, sand, netherrack, gravel, basalt, end stone, cobblestone, snow, moss and soul sand. Dirt Cheap Golems gives those blocks a job: two blocks and a cheap core become a small golem that farms, defends, lights up, slows, taunts or keeps watch over your base. The catch: **golems are disposable**. They wear out as they work, as time passes and when the weather turns against them, so you keep coming back for more blocks.
 
 ---
 
@@ -44,6 +44,10 @@ The only crafted item in the mod. It brings a pillar of blocks to life.
 | End Stone | End Stone Golem |
 | Gravel | Gravel Golem |
 | Basalt, Polished Basalt, Smooth Basalt, Deepslate, Cobbled Deepslate (mixable) | Basalt Golem |
+| Moss Block, Pale Moss Block | Moss Golem |
+| Cobblestone, Mossy Cobblestone, Stone, Andesite, Diorite, Granite, Tuff (mixable) | Cobblestone Golem |
+| Snow Block, Packed Ice, Blue Ice (mixable) | Ice Golem |
+| Soul Sand, Soul Soil (mixable) | Soul Sand Golem |
 
 ## Commanding golems
 
@@ -64,6 +68,22 @@ Commands never consume the core. The link is stored on the item stack, so it app
 ---
 
 ## The golems
+
+**At a glance**
+
+| Golem | Role | Effect on hostile mobs | Weakness |
+|---|---|---|---|
+| Dirt | Harvests and replants crops | none | Rain and water |
+| Sand | Stationary turret | Slowness II, Sand in Eyes | none |
+| Netherrack | Walking light, kamikaze | Fire damage, burning | Water and rain (turns to Stone) |
+| End Stone | Flies, collects items into a container | none | none |
+| Gravel | Artillery, leaps and buries | Slowness I, buried in gravel | none |
+| Basalt / Deepslate | Shield for its owner | Absorbs their projectiles | none |
+| Moss | Uses bone meal on growing plants | none | Nether and rainless biomes |
+| Cobblestone | Tank, pulls aggro | Forced to target it | Very slow |
+| Ice | Slowing aura, freezes water | Slowness II | Hot biomes, fire, lava |
+| Soul Sand | Stationary lookout | Glowing (seen through walls) | Sunlight |
+
 
 ### Dirt Golem: the Farmhand
 
@@ -139,6 +159,38 @@ It **absorbs hostile-mob projectiles** that come within 2.5 blocks. Cost per pro
 
 - **Crumbles into:** 50% chance of its **source block** (the bottom block of the pillar).
 
+### Moss Golem: the Gardener
+
+Walks to growing crops, saplings, stems, sweet berry bushes and cocoa around its home and uses **bone meal** on them (one plant every 3 seconds). It leaves grass and flowers alone, so your base doesn't turn into a meadow.
+
+- **Wears out:** 1 integrity per bone meal.
+- **Weakness:** dries out (−1 per second) in the Nether and in biomes where it never rains (desert, savanna, badlands).
+- **Crumbles into:** 50% chance of 1 Moss Block.
+
+### Cobblestone Golem: the Taunter
+
+A slow, sturdy tank (40 health, 6 armor). Every second, hostile mobs within 8 blocks that are targeting something else **switch their target to it**, pulling them off players and other golems. It never attacks. Bosses ignore the taunt.
+
+- **Wears out:** 1 integrity per taunted mob, plus 1 per melee hit received.
+- **Weakness:** very slow.
+- **Crumbles into:** 50% chance of 1 Cobblestone.
+
+### Ice Golem: the Freezer
+
+Every second it gives hostile mobs within 5 blocks **Slowness II** for 3 seconds. Still water under its feet turns into frosted ice, like Frost Walker.
+
+- **Wears out:** 1 integrity per pulse that slowed at least one mob.
+- **Weakness:** melts in hot biomes (−1 per second: desert, savanna, badlands, the Nether) and faster on fire or in lava (−3 per second).
+- **Crumbles into:** 50% chance of 4 Snowballs.
+
+### Soul Sand Golem: the Lookout
+
+Stands still and watches. Every 2 seconds, hostile mobs within 16 blocks get **Glowing** for 5 seconds, so you can see them through walls.
+
+- **Wears out:** 1 integrity per pulse that revealed at least one mob.
+- **Weakness:** wears out in sunlight (−1 per second during the day under open sky). Put it under a roof.
+- **Crumbles into:** 50% chance of 1 Soul Sand.
+
 ---
 
 ## Integrity: why golems don't last
@@ -166,6 +218,10 @@ Which blocks create each golem is controlled by block tags and can be changed wi
 | `#dirtcheapgolems:materials/end_stone` | `end_stone` |
 | `#dirtcheapgolems:materials/gravel` | `gravel` |
 | `#dirtcheapgolems:materials/basalt` | `basalt`, `polished_basalt`, `smooth_basalt`, `deepslate`, `cobbled_deepslate` |
+| `#dirtcheapgolems:materials/moss` | `moss_block`, `pale_moss_block` |
+| `#dirtcheapgolems:materials/cobblestone` | `cobblestone`, `mossy_cobblestone`, `stone`, `andesite`, `diorite`, `granite`, `tuff` |
+| `#dirtcheapgolems:materials/ice` | `snow_block`, `packed_ice`, `blue_ice` |
+| `#dirtcheapgolems:materials/soul_sand` | `soul_sand`, `soul_soil` |
 
 ---
 
@@ -183,9 +239,7 @@ Requires JDK 21+ to launch Gradle; the build uses a Java 25 toolchain (downloade
 
 **Run `gradlew runData` before `runGameTestServer` whenever a GameTest is added or renamed.** See [`gametest/README.md`](src/main/java/com/josebieco/dirtcheapgolems/gametest/README.md) for how tests are registered.
 
-Placeholder textures are generated by `python tools/gen_textures.py`.
-
-Design specs: [v1](docs/specs/2026-10-09-dirt-cheap-golems-design.md), [v2](docs/specs/2026-10-09-dirt-cheap-golems-v2-design.md)
+Golem and golem core models and textures are made in Blockbench (`art/*.bbmodel`); crack overlays come from `python tools/gen_cracks.py`, spawn egg textures from `python tools/gen_spawn_egg.py` and the effect icon from `python tools/gen_textures.py`.
 
 ## Author
 

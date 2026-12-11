@@ -68,6 +68,32 @@ public final class GolemConfig {
     private static final ForgeConfigSpec.IntValue BASALT_OTHER_PROJECTILE_COST;
     private static final ForgeConfigSpec.IntValue BASALT_MELEE_HIT_COST;
     private static final ForgeConfigSpec.DoubleValue BASALT_DROP_CHANCE;
+    // moss
+    private static final ForgeConfigSpec.IntValue MOSS_BONEMEAL_INTERVAL;
+    private static final ForgeConfigSpec.IntValue MOSS_BONEMEAL_COST;
+    private static final ForgeConfigSpec.IntValue MOSS_SCAN_RADIUS;
+    private static final ForgeConfigSpec.IntValue MOSS_DRY_DECAY_PER_SECOND;
+    private static final ForgeConfigSpec.DoubleValue MOSS_DROP_CHANCE;
+    // cobblestone
+    private static final ForgeConfigSpec.IntValue COBBLESTONE_TAUNT_RANGE;
+    private static final ForgeConfigSpec.IntValue COBBLESTONE_TAUNT_COST;
+    private static final ForgeConfigSpec.IntValue COBBLESTONE_MELEE_HIT_COST;
+    private static final ForgeConfigSpec.DoubleValue COBBLESTONE_DROP_CHANCE;
+    // ice
+    private static final ForgeConfigSpec.IntValue ICE_AURA_RANGE;
+    private static final ForgeConfigSpec.IntValue ICE_SLOWNESS_TICKS;
+    private static final ForgeConfigSpec.IntValue ICE_PULSE_COST;
+    private static final ForgeConfigSpec.IntValue ICE_FREEZE_RADIUS;
+    private static final ForgeConfigSpec.IntValue ICE_HEAT_DECAY_PER_SECOND;
+    private static final ForgeConfigSpec.IntValue ICE_FIRE_DECAY_PER_SECOND;
+    private static final ForgeConfigSpec.DoubleValue ICE_DROP_CHANCE;
+    // soul_sand
+    private static final ForgeConfigSpec.IntValue SOUL_SAND_WATCH_RANGE;
+    private static final ForgeConfigSpec.IntValue SOUL_SAND_WATCH_INTERVAL;
+    private static final ForgeConfigSpec.IntValue SOUL_SAND_GLOWING_TICKS;
+    private static final ForgeConfigSpec.IntValue SOUL_SAND_PULSE_COST;
+    private static final ForgeConfigSpec.IntValue SOUL_SAND_SUN_DECAY_PER_SECOND;
+    private static final ForgeConfigSpec.DoubleValue SOUL_SAND_DROP_CHANCE;
 
     static {
         BUILDER.push("general");
@@ -140,6 +166,40 @@ public final class GolemConfig {
         BASALT_MELEE_HIT_COST = BUILDER.comment("Integrity lost per melee hit received").defineInRange("meleeHitCost", 2, 0, 100);
         BASALT_DROP_CHANCE = BUILDER.comment("Chance to drop the source block when crumbling").defineInRange("dropChance", 0.5, 0.0, 1.0);
         BUILDER.pop();
+
+        BUILDER.push("moss");
+        MOSS_BONEMEAL_INTERVAL = BUILDER.comment("Ticks between plant scans / bone meal uses").defineInRange("bonemealInterval", 60, 1, 1200);
+        MOSS_BONEMEAL_COST = BUILDER.comment("Integrity lost per bone meal use").defineInRange("bonemealCost", 1, 0, 100);
+        MOSS_SCAN_RADIUS = BUILDER.comment("Plant scan radius from the golem").defineInRange("scanRadius", 8, 1, 32);
+        MOSS_DRY_DECAY_PER_SECOND = BUILDER.comment("Integrity lost per second in the Nether or in biomes without rain").defineInRange("dryDecayPerSecond", 1, 0, 100);
+        MOSS_DROP_CHANCE = BUILDER.comment("Chance to drop a moss block when crumbling").defineInRange("dropChance", 0.5, 0.0, 1.0);
+        BUILDER.pop();
+
+        BUILDER.push("cobblestone");
+        COBBLESTONE_TAUNT_RANGE = BUILDER.comment("Range (blocks) at which hostile mobs are taunted").defineInRange("tauntRange", 8, 1, 64);
+        COBBLESTONE_TAUNT_COST = BUILDER.comment("Integrity lost per taunted mob").defineInRange("tauntCost", 1, 0, 100);
+        COBBLESTONE_MELEE_HIT_COST = BUILDER.comment("Integrity lost per melee hit received").defineInRange("meleeHitCost", 1, 0, 100);
+        COBBLESTONE_DROP_CHANCE = BUILDER.comment("Chance to drop cobblestone when crumbling").defineInRange("dropChance", 0.5, 0.0, 1.0);
+        BUILDER.pop();
+
+        BUILDER.push("ice");
+        ICE_AURA_RANGE = BUILDER.comment("Range (blocks) of the slowing aura").defineInRange("auraRange", 5, 1, 32);
+        ICE_SLOWNESS_TICKS = BUILDER.comment("Slowness II duration (ticks)").defineInRange("slownessTicks", 60, 0, 12000);
+        ICE_PULSE_COST = BUILDER.comment("Integrity lost per aura pulse that slowed at least one mob").defineInRange("pulseCost", 1, 0, 100);
+        ICE_FREEZE_RADIUS = BUILDER.comment("Radius of still water frozen under the golem (0 = off)").defineInRange("freezeRadius", 2, 0, 8);
+        ICE_HEAT_DECAY_PER_SECOND = BUILDER.comment("Integrity lost per second in hot biomes").defineInRange("heatDecayPerSecond", 1, 0, 100);
+        ICE_FIRE_DECAY_PER_SECOND = BUILDER.comment("Integrity lost per second while burning or in lava").defineInRange("fireDecayPerSecond", 3, 0, 100);
+        ICE_DROP_CHANCE = BUILDER.comment("Chance to drop snowballs when crumbling").defineInRange("dropChance", 0.5, 0.0, 1.0);
+        BUILDER.pop();
+
+        BUILDER.push("soul_sand");
+        SOUL_SAND_WATCH_RANGE = BUILDER.comment("Range (blocks) at which hostile mobs are revealed").defineInRange("watchRange", 16, 1, 64);
+        SOUL_SAND_WATCH_INTERVAL = BUILDER.comment("Ticks between watch pulses").defineInRange("watchInterval", 40, 1, 1200);
+        SOUL_SAND_GLOWING_TICKS = BUILDER.comment("Glowing duration (ticks)").defineInRange("glowingTicks", 100, 0, 12000);
+        SOUL_SAND_PULSE_COST = BUILDER.comment("Integrity lost per watch pulse that revealed at least one mob").defineInRange("pulseCost", 1, 0, 100);
+        SOUL_SAND_SUN_DECAY_PER_SECOND = BUILDER.comment("Integrity lost per second in daylight under open sky").defineInRange("sunDecayPerSecond", 1, 0, 100);
+        SOUL_SAND_DROP_CHANCE = BUILDER.comment("Chance to drop soul sand when crumbling").defineInRange("dropChance", 0.5, 0.0, 1.0);
+        BUILDER.pop();
     }
 
     public static final ForgeConfigSpec SPEC = BUILDER.build();
@@ -201,4 +261,30 @@ public final class GolemConfig {
     public static int basaltOtherProjectileCost() { return BASALT_OTHER_PROJECTILE_COST.get(); }
     public static int basaltMeleeHitCost() { return BASALT_MELEE_HIT_COST.get(); }
     public static double basaltDropChance() { return BASALT_DROP_CHANCE.get(); }
+
+    public static int mossBonemealInterval() { return MOSS_BONEMEAL_INTERVAL.get(); }
+    public static int mossBonemealCost() { return MOSS_BONEMEAL_COST.get(); }
+    public static int mossScanRadius() { return MOSS_SCAN_RADIUS.get(); }
+    public static int mossDryDecayPerSecond() { return MOSS_DRY_DECAY_PER_SECOND.get(); }
+    public static double mossDropChance() { return MOSS_DROP_CHANCE.get(); }
+
+    public static int cobblestoneTauntRange() { return COBBLESTONE_TAUNT_RANGE.get(); }
+    public static int cobblestoneTauntCost() { return COBBLESTONE_TAUNT_COST.get(); }
+    public static int cobblestoneMeleeHitCost() { return COBBLESTONE_MELEE_HIT_COST.get(); }
+    public static double cobblestoneDropChance() { return COBBLESTONE_DROP_CHANCE.get(); }
+
+    public static int iceAuraRange() { return ICE_AURA_RANGE.get(); }
+    public static int iceSlownessTicks() { return ICE_SLOWNESS_TICKS.get(); }
+    public static int icePulseCost() { return ICE_PULSE_COST.get(); }
+    public static int iceFreezeRadius() { return ICE_FREEZE_RADIUS.get(); }
+    public static int iceHeatDecayPerSecond() { return ICE_HEAT_DECAY_PER_SECOND.get(); }
+    public static int iceFireDecayPerSecond() { return ICE_FIRE_DECAY_PER_SECOND.get(); }
+    public static double iceDropChance() { return ICE_DROP_CHANCE.get(); }
+
+    public static int soulSandWatchRange() { return SOUL_SAND_WATCH_RANGE.get(); }
+    public static int soulSandWatchInterval() { return SOUL_SAND_WATCH_INTERVAL.get(); }
+    public static int soulSandGlowingTicks() { return SOUL_SAND_GLOWING_TICKS.get(); }
+    public static int soulSandPulseCost() { return SOUL_SAND_PULSE_COST.get(); }
+    public static int soulSandSunDecayPerSecond() { return SOUL_SAND_SUN_DECAY_PER_SECOND.get(); }
+    public static double soulSandDropChance() { return SOUL_SAND_DROP_CHANCE.get(); }
 }

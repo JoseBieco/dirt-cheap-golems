@@ -1,6 +1,7 @@
 package com.josebieco.dirtcheapgolems.entity;
 
 import com.josebieco.dirtcheapgolems.config.GolemConfig;
+import com.josebieco.dirtcheapgolems.entity.projectile.HostileTargets;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -31,6 +32,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 /**
  * Base of every cheap golem: integrity (spec §5.4), home (§5.7) and crumbling (§5.6).
@@ -143,6 +146,12 @@ public abstract class AbstractCheapGolem extends AbstractGolem {
 
     /** Environmental triggers of the golem. Called every server tick, before passive decay. */
     protected void environmentTick() {}
+
+    /** Hostile mobs (see {@link HostileTargets}) within {@code range} blocks, used by the aura golems. */
+    protected List<Mob> hostilesWithin(double range) {
+        return this.level().getEntitiesOfClass(Mob.class, this.getBoundingBox().inflate(range),
+            mob -> HostileTargets.isValid(mob) && mob.isAlive() && this.distanceTo(mob) <= range);
+    }
 
     // ---- crumbling ----
 

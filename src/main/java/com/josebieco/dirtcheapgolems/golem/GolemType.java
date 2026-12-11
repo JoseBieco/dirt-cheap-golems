@@ -19,7 +19,11 @@ public enum GolemType {
     NETHERRACK(ModTags.Blocks.MATERIAL_NETHERRACK, () -> ModEntities.NETHERRACK_GOLEM.get()),
     END_STONE(ModTags.Blocks.MATERIAL_END_STONE, () -> ModEntities.END_STONE_GOLEM.get()),
     GRAVEL(ModTags.Blocks.MATERIAL_GRAVEL, () -> ModEntities.GRAVEL_GOLEM.get()),
-    BASALT(ModTags.Blocks.MATERIAL_BASALT, () -> ModEntities.BASALT_GOLEM.get());
+    BASALT(ModTags.Blocks.MATERIAL_BASALT, () -> ModEntities.BASALT_GOLEM.get()),
+    MOSS(ModTags.Blocks.MATERIAL_MOSS, () -> ModEntities.MOSS_GOLEM.get()),
+    COBBLESTONE(ModTags.Blocks.MATERIAL_COBBLESTONE, () -> ModEntities.COBBLESTONE_GOLEM.get()),
+    ICE(ModTags.Blocks.MATERIAL_ICE, () -> ModEntities.ICE_GOLEM.get()),
+    SOUL_SAND(ModTags.Blocks.MATERIAL_SOUL_SAND, () -> ModEntities.SOUL_SAND_GOLEM.get());
 
     private final TagKey<Block> material;
     private final Supplier<? extends @Nullable EntityType<? extends AbstractCheapGolem>> entityType;
