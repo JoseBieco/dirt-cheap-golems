@@ -19,32 +19,34 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(CheapGolemModel.LAYER, CheapGolemModel::createBodyLayer);
+        event.registerLayerDefinition(CheapGolemModel.DIRT, CheapGolemModel::createDirtLayer);
+        event.registerLayerDefinition(CheapGolemModel.SAND, CheapGolemModel::createSandLayer);
+        event.registerLayerDefinition(CheapGolemModel.NETHERRACK, CheapGolemModel::createNetherrackLayer);
+        event.registerLayerDefinition(CheapGolemModel.END_STONE, CheapGolemModel::createEndStoneLayer);
+        event.registerLayerDefinition(CheapGolemModel.GRAVEL, CheapGolemModel::createGravelLayer);
+        event.registerLayerDefinition(CheapGolemModel.BASALT, CheapGolemModel::createBasaltLayer);
     }
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.DIRT_GOLEM.get(),
-            context -> new CheapGolemRenderer<>(context, CheapGolemRenderer.texture("dirt_golem")));
+            context -> new CheapGolemRenderer<>(context, CheapGolemModel.DIRT, "dirt_golem"));
         event.registerEntityRenderer(ModEntities.SAND_GOLEM.get(),
-            context -> new CheapGolemRenderer<>(context, CheapGolemRenderer.texture("sand_golem")));
+            context -> new CheapGolemRenderer<>(context, CheapGolemModel.SAND, "sand_golem"));
         event.registerEntityRenderer(ModEntities.NETHERRACK_GOLEM.get(), context -> {
-            var renderer = new CheapGolemRenderer<NetherrackGolem>(context, CheapGolemRenderer.texture("netherrack_golem"));
+            var renderer = new CheapGolemRenderer<NetherrackGolem>(context, CheapGolemModel.NETHERRACK, "netherrack_golem");
             renderer.addEmissiveLayer(CheapGolemRenderer.texture("netherrack_golem_glow"));
             return renderer;
         });
         event.registerEntityRenderer(ModEntities.END_STONE_GOLEM.get(), context -> {
-            var renderer = new CheapGolemRenderer<EndStoneGolem>(context, CheapGolemRenderer.texture("end_stone_golem"));
+            var renderer = new CheapGolemRenderer<EndStoneGolem>(context, CheapGolemModel.END_STONE, "end_stone_golem");
             renderer.enableBobbing();
             return renderer;
         });
         event.registerEntityRenderer(ModEntities.GRAVEL_GOLEM.get(),
-            context -> new CheapGolemRenderer<GravelGolem>(context, CheapGolemRenderer.texture("gravel_golem")));
-        event.registerEntityRenderer(ModEntities.BASALT_GOLEM.get(), context -> {
-            var renderer = new CheapGolemRenderer<BasaltGolem>(context, CheapGolemRenderer.texture("basalt_golem"));
-            renderer.setScale(1.3F);
-            return renderer;
-        });
+            context -> new CheapGolemRenderer<GravelGolem>(context, CheapGolemModel.GRAVEL, "gravel_golem"));
+        event.registerEntityRenderer(ModEntities.BASALT_GOLEM.get(),
+            context -> new CheapGolemRenderer<BasaltGolem>(context, CheapGolemModel.BASALT, "basalt_golem"));
         event.registerEntityRenderer(ModEntities.FLINT_SHARD.get(), context -> new ThrownItemRenderer<>(context, 0.5F, false));
         event.registerEntityRenderer(ModEntities.SAND_BLAST.get(), context -> new ThrownItemRenderer<>(context, 0.5F, false));
     }

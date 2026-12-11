@@ -183,7 +183,7 @@ O Gradle precisa do JDK 21+ para iniciar; o build usa um toolchain Java 25 (baix
 
 **Rode `gradlew runData` antes de `runGameTestServer` sempre que um GameTest for criado ou renomeado.** Veja [`gametest/README.md`](src/main/java/com/josebieco/dirtcheapgolems/gametest/README.md) para entender como os testes são registrados.
 
-As texturas provisórias são geradas por `python tools/gen_textures.py`.
+Os modelos e texturas dos golens e do núcleo são feitos no Blockbench (`art/*.bbmodel`); as rachaduras vêm de `python tools/gen_cracks.py` e o ícone de efeito de `python tools/gen_textures.py`.
 
 Specs de design: [v1](docs/specs/2026-10-09-dirt-cheap-golems-design.md), [v2](docs/specs/2026-10-09-dirt-cheap-golems-v2-design.md)
 

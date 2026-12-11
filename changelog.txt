@@ -1,3 +1,13 @@
+Dirt Cheap Golems 2.1.0
+=======================
+ - New models: every golem now has its own model and texture, made in Blockbench (sources in art/)
+     Dirt: grass cap with a sprout; Sand: tower head with a cannon mouth; Netherrack: hunched, glowing magma core and veins;
+     End Stone: legless floater with an ender-chest backpack; Gravel: low, heavy, flint shards on its back; Basalt: shield arm and basalt columns
+ - Crack overlays are now generated per golem (tools/gen_cracks.py)
+ - The Golem Core is now a 3D item: a clay cage holding a glowing redstone crystal
+ - Basalt Golem size now comes from its model instead of a 1.3x render scale
+ - Version bumped to 2.1.0
+
 Dirt Cheap Golems 2.0.0
 =======================
  - New golems:

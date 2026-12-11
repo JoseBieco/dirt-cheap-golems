@@ -4,6 +4,7 @@ import com.josebieco.dirtcheapgolems.DirtCheapGolems;
 import com.josebieco.dirtcheapgolems.entity.AbstractCheapGolem;
 import com.josebieco.dirtcheapgolems.entity.CrackStage;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -14,16 +15,16 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 
-/** Renderer shared by every cheap golem; only the texture changes. Adds crack overlays by {@link CrackStage}. */
+/** Renderer shared by every cheap golem; each passes its own model layer and texture. Adds crack overlays by {@link CrackStage}. */
 public class CheapGolemRenderer<T extends AbstractCheapGolem> extends MobRenderer<T, CheapGolemRenderState, CheapGolemModel> {
     private final Identifier texture;
     private boolean bobbing;
-    private float scale = 1.0F;
 
-    public CheapGolemRenderer(EntityRendererProvider.Context context, Identifier texture) {
-        super(context, new CheapGolemModel(context.bakeLayer(CheapGolemModel.LAYER)), 0.4F);
-        this.texture = texture;
-        this.addLayer(new CrackLayer(this));
+    /** @param name texture name in textures/entity/, also used for its crack overlays cracks_{name}_{low,high} */
+    public CheapGolemRenderer(EntityRendererProvider.Context context, ModelLayerLocation layer, String name) {
+        super(context, new CheapGolemModel(context.bakeLayer(layer)), 0.4F);
+        this.texture = texture(name);
+        this.addLayer(new CrackLayer(this, texture("cracks_" + name + "_low"), texture("cracks_" + name + "_high")));
     }
 
     /** Adds a full-bright layer (eyes and glowing cracks), used by the Netherrack Golem. */
@@ -40,17 +41,6 @@ public class CheapGolemRenderer<T extends AbstractCheapGolem> extends MobRendere
     /** Makes the golem float up and down (client only), used by the End Stone Golem. */
     public void enableBobbing() {
         this.bobbing = true;
-    }
-
-    /** Scales the model uniformly (client only), used by the Basalt Golem. */
-    public void setScale(float scale) {
-        this.scale = scale;
-    }
-
-    @Override
-    protected void scale(CheapGolemRenderState state, PoseStack poseStack) {
-        super.scale(state, poseStack);
-        poseStack.scale(scale, scale, scale);
     }
 
     @Override
@@ -80,18 +70,20 @@ public class CheapGolemRenderer<T extends AbstractCheapGolem> extends MobRendere
     }
 
     static class CrackLayer extends RenderLayer<CheapGolemRenderState, CheapGolemModel> {
-        private static final Identifier CRACKS_LOW = texture("cracks_low");
-        private static final Identifier CRACKS_HIGH = texture("cracks_high");
+        private final Identifier cracksLow;
+        private final Identifier cracksHigh;
 
-        CrackLayer(RenderLayerParent<CheapGolemRenderState, CheapGolemModel> renderer) {
+        CrackLayer(RenderLayerParent<CheapGolemRenderState, CheapGolemModel> renderer, Identifier cracksLow, Identifier cracksHigh) {
             super(renderer);
+            this.cracksLow = cracksLow;
+            this.cracksHigh = cracksHigh;
         }
 
         @Override
         public void submit(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords,
                            CheapGolemRenderState state, float yRot, float xRot) {
             if (state.isInvisible || state.crackStage == CrackStage.NONE) return;
-            var cracks = state.crackStage == CrackStage.LOW ? CRACKS_LOW : CRACKS_HIGH;
+            var cracks = state.crackStage == CrackStage.LOW ? cracksLow : cracksHigh;
             renderColoredCutoutModel(this.getParentModel(), cracks, poseStack, collector, lightCoords, state, -1, 1);
         }
     }
