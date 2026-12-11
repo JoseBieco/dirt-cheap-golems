@@ -25,6 +25,10 @@ public final class ClientSetup {
         event.registerLayerDefinition(CheapGolemModel.END_STONE, CheapGolemModel::createEndStoneLayer);
         event.registerLayerDefinition(CheapGolemModel.GRAVEL, CheapGolemModel::createGravelLayer);
         event.registerLayerDefinition(CheapGolemModel.BASALT, CheapGolemModel::createBasaltLayer);
+        event.registerLayerDefinition(CheapGolemModel.MOSS, CheapGolemModel::createMossLayer);
+        event.registerLayerDefinition(CheapGolemModel.COBBLESTONE, CheapGolemModel::createCobblestoneLayer);
+        event.registerLayerDefinition(CheapGolemModel.ICE, CheapGolemModel::createIceLayer);
+        event.registerLayerDefinition(CheapGolemModel.SOUL_SAND, CheapGolemModel::createSoulSandLayer);
     }
 
     @SubscribeEvent
@@ -47,6 +51,17 @@ public final class ClientSetup {
             context -> new CheapGolemRenderer<GravelGolem>(context, CheapGolemModel.GRAVEL, "gravel_golem"));
         event.registerEntityRenderer(ModEntities.BASALT_GOLEM.get(),
             context -> new CheapGolemRenderer<BasaltGolem>(context, CheapGolemModel.BASALT, "basalt_golem"));
+        event.registerEntityRenderer(ModEntities.MOSS_GOLEM.get(),
+            context -> new CheapGolemRenderer<>(context, CheapGolemModel.MOSS, "moss_golem"));
+        event.registerEntityRenderer(ModEntities.COBBLESTONE_GOLEM.get(),
+            context -> new CheapGolemRenderer<>(context, CheapGolemModel.COBBLESTONE, "cobblestone_golem"));
+        event.registerEntityRenderer(ModEntities.ICE_GOLEM.get(),
+            context -> new CheapGolemRenderer<>(context, CheapGolemModel.ICE, "ice_golem"));
+        event.registerEntityRenderer(ModEntities.SOUL_SAND_GOLEM.get(), context -> {
+            var renderer = new CheapGolemRenderer<>(context, CheapGolemModel.SOUL_SAND, "soul_sand_golem");
+            renderer.addEmissiveLayer(CheapGolemRenderer.texture("soul_sand_golem_glow"));
+            return renderer;
+        });
         event.registerEntityRenderer(ModEntities.FLINT_SHARD.get(), context -> new ThrownItemRenderer<>(context, 0.5F, false));
         event.registerEntityRenderer(ModEntities.SAND_BLAST.get(), context -> new ThrownItemRenderer<>(context, 0.5F, false));
     }

@@ -3,6 +3,10 @@ package com.josebieco.dirtcheapgolems.registry;
 import com.josebieco.dirtcheapgolems.DirtCheapGolems;
 import com.josebieco.dirtcheapgolems.entity.AbstractCheapGolem;
 import com.josebieco.dirtcheapgolems.entity.BasaltGolem;
+import com.josebieco.dirtcheapgolems.entity.CobblestoneGolem;
+import com.josebieco.dirtcheapgolems.entity.IceGolem;
+import com.josebieco.dirtcheapgolems.entity.MossGolem;
+import com.josebieco.dirtcheapgolems.entity.SoulSandGolem;
 import com.josebieco.dirtcheapgolems.entity.DirtGolem;
 import com.josebieco.dirtcheapgolems.entity.EndStoneGolem;
 import com.josebieco.dirtcheapgolems.entity.GravelGolem;
@@ -46,6 +50,15 @@ public final class ModEntities {
             .clientTrackingRange(8)
             .build(ENTITIES.key("basalt_golem")));
 
+    public static final RegistryObject<EntityType<MossGolem>> MOSS_GOLEM = golem("moss_golem", MossGolem::new);
+    public static final RegistryObject<EntityType<CobblestoneGolem>> COBBLESTONE_GOLEM = ENTITIES.register("cobblestone_golem",
+        () -> EntityType.Builder.of(CobblestoneGolem::new, MobCategory.MISC)
+            .sized(0.8F, 1.2F)
+            .clientTrackingRange(8)
+            .build(ENTITIES.key("cobblestone_golem")));
+    public static final RegistryObject<EntityType<IceGolem>> ICE_GOLEM = golem("ice_golem", IceGolem::new);
+    public static final RegistryObject<EntityType<SoulSandGolem>> SOUL_SAND_GOLEM = golem("soul_sand_golem", SoulSandGolem::new);
+
     public static final RegistryObject<EntityType<FlintShard>> FLINT_SHARD = ENTITIES.register("flint_shard",
         () -> EntityType.Builder.<FlintShard>of(FlintShard::new, MobCategory.MISC)
             .sized(0.25F, 0.25F)
@@ -81,5 +94,9 @@ public final class ModEntities {
         event.put(END_STONE_GOLEM.get(), EndStoneGolem.createAttributes().build());
         event.put(GRAVEL_GOLEM.get(), GravelGolem.createAttributes().build());
         event.put(BASALT_GOLEM.get(), BasaltGolem.createAttributes().build());
+        event.put(MOSS_GOLEM.get(), AbstractCheapGolem.createBaseAttributes().build());
+        event.put(COBBLESTONE_GOLEM.get(), CobblestoneGolem.createAttributes().build());
+        event.put(ICE_GOLEM.get(), AbstractCheapGolem.createBaseAttributes().build());
+        event.put(SOUL_SAND_GOLEM.get(), SoulSandGolem.createAttributes().build());
     }
 }

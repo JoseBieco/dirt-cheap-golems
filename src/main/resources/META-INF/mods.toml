@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="dirtcheapgolems"
-version="2.1.0"
+version="2.2.0"
 displayName="Dirt Cheap Golems"
 authors="José Bieco"
 description='''Turn cheap, abundant blocks (dirt, sand, netherrack, end stone, gravel, basalt and deepslate) into small temporary servant golems.'''

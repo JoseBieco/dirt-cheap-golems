@@ -5,6 +5,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -23,6 +24,10 @@ public class CheapGolemModel extends EntityModel<CheapGolemRenderState> {
     public static final ModelLayerLocation END_STONE = layer("end_stone_golem");
     public static final ModelLayerLocation GRAVEL = layer("gravel_golem");
     public static final ModelLayerLocation BASALT = layer("basalt_golem");
+    public static final ModelLayerLocation MOSS = layer("moss_golem");
+    public static final ModelLayerLocation COBBLESTONE = layer("cobblestone_golem");
+    public static final ModelLayerLocation ICE = layer("ice_golem");
+    public static final ModelLayerLocation SOUL_SAND = layer("soul_sand_golem");
 
     private static ModelLayerLocation layer(String name) {
         return new ModelLayerLocation(Identifier.fromNamespaceAndPath(DirtCheapGolems.MOD_ID, name), "main");
@@ -281,6 +286,152 @@ public class CheapGolemModel extends EntityModel<CheapGolemRenderState> {
             .texOffs(0, 40).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 6.0F, 4.0F),
             PartPose.offset(3.0F, 18.0F, 0.0F));
         return LayerDefinition.create(mesh, 64, 128);
+    }
+
+    /** Exported from art/soul_sand_golem.bbmodel (Blockbench, Modded Entity). */
+    public static LayerDefinition createSoulSandLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("body", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-4.0F, -8.0F, -3.0F, 8.0F, 8.0F, 6.0F)
+            .texOffs(52, 35).addBox(-2.0F, -3.0F, -3.5F, 1.0F, 1.0F, 1.0F)
+            .texOffs(47, 35).addBox(1.0F, -4.0F, -3.5F, 1.0F, 1.0F, 1.0F)
+            .texOffs(26, 15).addBox(-4.5F, -9.0F, -3.5F, 9.0F, 2.0F, 7.0F),
+            PartPose.offset(0.0F, 20.0F, 0.0F));
+        root.addOrReplaceChild("head", CubeListBuilder.create()
+            .texOffs(29, 0).addBox(-3.0F, -6.0F, -3.0F, 6.0F, 6.0F, 6.0F)
+            .texOffs(33, 35).addBox(3.0F, -7.0F, -1.0F, 1.0F, 3.0F, 1.0F)
+            .texOffs(28, 35).addBox(-4.0F, -7.0F, -1.0F, 1.0F, 3.0F, 1.0F)
+            .texOffs(0, 35).addBox(-1.0F, -7.0F, -2.0F, 2.0F, 1.0F, 5.0F),
+            PartPose.offset(0.0F, 12.0F, 0.0F));
+        root.addOrReplaceChild("right_arm", CubeListBuilder.create()
+            .texOffs(0, 15).addBox(-1.5F, -1.0F, -1.5F, 3.0F, 8.0F, 3.0F)
+            .texOffs(0, 27).addBox(-2.0F, 6.0F, -2.0F, 4.0F, 3.0F, 4.0F)
+            .texOffs(38, 35).addBox(-0.5F, 6.5F, -4.5F, 1.0F, 1.0F, 3.0F)
+            .texOffs(15, 35).addBox(-1.5F, 7.5F, -5.5F, 3.0F, 3.0F, 3.0F),
+            PartPose.offset(-5.5F, 13.0F, 0.0F));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create()
+            .texOffs(13, 15).addBox(-1.5F, -1.0F, -1.5F, 3.0F, 8.0F, 3.0F)
+            .texOffs(17, 27).addBox(-2.0F, 6.0F, -2.0F, 4.0F, 3.0F, 4.0F),
+            PartPose.offset(5.5F, 13.0F, 0.0F));
+        root.addOrReplaceChild("right_leg", CubeListBuilder.create()
+            .texOffs(34, 27).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 4.0F, 3.0F),
+            PartPose.offset(-2.5F, 20.0F, 0.0F));
+        root.addOrReplaceChild("left_leg", CubeListBuilder.create()
+            .texOffs(47, 27).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 4.0F, 3.0F),
+            PartPose.offset(2.5F, 20.0F, 0.0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    /** Exported from art/moss_golem.bbmodel (Blockbench, Modded Entity). */
+    public static LayerDefinition createMossLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("body", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-4.0F, -7.0F, -3.0F, 8.0F, 7.0F, 6.0F)
+            .texOffs(23, 43).addBox(-3.0F, -4.0F, -3.5F, 2.0F, 2.0F, 1.0F)
+            .texOffs(0, 14).addBox(-4.5F, -7.5F, -3.5F, 9.0F, 2.5F, 7.0F),
+            PartPose.offset(0.0F, 20.0F, 0.0F));
+        root.addOrReplaceChild("head", CubeListBuilder.create()
+            .texOffs(29, 0).addBox(-3.0F, -6.0F, -3.0F, 6.0F, 6.0F, 6.0F)
+            .texOffs(0, 43).addBox(-3.5F, -5.0F, 2.5F, 1.0F, 4.0F, 1.0F)
+            .texOffs(53, 43).addBox(-3.5F, -5.0F, -3.5F, 1.0F, 2.0F, 1.0F)
+            .texOffs(5, 43).addBox(2.5F, -5.0F, 2.5F, 1.0F, 3.0F, 1.0F)
+            .texOffs(48, 43).addBox(0.0F, -9.0F, 1.0F, 1.0F, 2.0F, 1.0F)
+            .texOffs(39, 43).addBox(-3.0F, -8.0F, 0.0F, 2.0F, 1.0F, 2.0F)
+            .texOffs(30, 43).addBox(0.0F, -8.0F, -2.0F, 2.0F, 1.0F, 2.0F)
+            .texOffs(0, 25).addBox(-3.5F, -7.0F, -3.5F, 7.0F, 2.0F, 7.0F),
+            PartPose.offset(0.0F, 13.0F, 0.0F));
+        root.addOrReplaceChild("right_arm", CubeListBuilder.create()
+            .texOffs(26, 35).addBox(-2.0F, -1.0F, -2.0F, 4.0F, 2.0F, 4.0F, new CubeDeformation(0.05F))
+            .texOffs(33, 14).addBox(-1.5F, 0.5F, -1.5F, 3.0F, 7.0F, 3.0F)
+            .texOffs(29, 25).addBox(-2.0F, 6.5F, -2.0F, 4.0F, 3.0F, 4.0F)
+            .texOffs(58, 43).addBox(-0.5F, -2.0F, 0.0F, 1.0F, 1.0F, 1.0F)
+            .texOffs(10, 43).addBox(-1.5F, -3.0F, -1.0F, 3.0F, 1.0F, 3.0F),
+            PartPose.offset(-5.5F, 13.5F, 0.0F));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create()
+            .texOffs(43, 35).addBox(-2.0F, -1.0F, -2.0F, 4.0F, 2.0F, 4.0F, new CubeDeformation(0.05F))
+            .texOffs(46, 14).addBox(-1.5F, 0.5F, -1.5F, 3.0F, 7.0F, 3.0F)
+            .texOffs(46, 25).addBox(-2.0F, 6.5F, -2.0F, 4.0F, 3.0F, 4.0F),
+            PartPose.offset(5.5F, 13.5F, 0.0F));
+        root.addOrReplaceChild("right_leg", CubeListBuilder.create()
+            .texOffs(0, 35).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 4.0F, 3.0F, new CubeDeformation(0.05F)),
+            PartPose.offset(-2.5F, 20.0F, 0.0F));
+        root.addOrReplaceChild("left_leg", CubeListBuilder.create()
+            .texOffs(13, 35).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 4.0F, 3.0F, new CubeDeformation(0.05F)),
+            PartPose.offset(2.5F, 20.0F, 0.0F));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    /** Exported from art/cobblestone_golem.bbmodel (Blockbench, Modded Entity). */
+    public static LayerDefinition createCobblestoneLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("body", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-6.0F, -9.0F, -4.0F, 12.0F, 9.0F, 8.0F)
+            .texOffs(36, 56).addBox(1.0F, -9.5F, -2.0F, 4.0F, 1.0F, 5.0F)
+            .texOffs(13, 66).addBox(-4.0F, -6.0F, 3.5F, 3.0F, 3.0F, 1.5F)
+            .texOffs(23, 56).addBox(0.0F, -9.0F, 3.5F, 4.0F, 4.0F, 2.0F, new CubeDeformation(0.05F))
+            .texOffs(0, 66).addBox(-2.0F, -7.0F, -4.5F, 5.0F, 4.0F, 1.0F),
+            PartPose.offset(0.0F, 18.0F, 0.0F));
+        root.addOrReplaceChild("head", CubeListBuilder.create()
+            .texOffs(19, 18).addBox(-3.0F, -4.0F, -4.0F, 6.0F, 5.0F, 6.0F)
+            .texOffs(24, 66).addBox(-0.5F, -2.0F, -5.0F, 1.0F, 2.0F, 1.0F)
+            .texOffs(29, 66).addBox(-3.5F, -3.0F, -4.5F, 7.0F, 1.0F, 1.0F),
+            PartPose.offset(0.0F, 9.0F, -1.0F));
+        root.addOrReplaceChild("right_arm", CubeListBuilder.create()
+            .texOffs(38, 44).addBox(-3.0F, -2.0F, -3.0F, 5.0F, 3.0F, 6.0F)
+            .texOffs(41, 0).addBox(-2.5F, 1.0F, -2.5F, 4.0F, 8.0F, 5.0F)
+            .texOffs(0, 32).addBox(-3.0F, 8.5F, -3.0F, 5.0F, 4.5F, 6.0F),
+            PartPose.offset(-7.5F, 10.0F, 0.0F));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create()
+            .texOffs(0, 56).addBox(-2.0F, -2.0F, -3.0F, 5.0F, 3.0F, 6.0F)
+            .texOffs(0, 18).addBox(-1.5F, 1.0F, -2.5F, 4.0F, 8.0F, 5.0F)
+            .texOffs(23, 32).addBox(-2.0F, 8.5F, -3.0F, 5.0F, 4.5F, 6.0F),
+            PartPose.offset(7.5F, 10.0F, 0.0F));
+        root.addOrReplaceChild("right_leg", CubeListBuilder.create()
+            .texOffs(0, 44).addBox(-2.0F, 0.0F, -2.5F, 4.0F, 6.0F, 5.0F),
+            PartPose.offset(-3.0F, 18.0F, 0.0F));
+        root.addOrReplaceChild("left_leg", CubeListBuilder.create()
+            .texOffs(19, 44).addBox(-2.0F, 0.0F, -2.5F, 4.0F, 6.0F, 5.0F),
+            PartPose.offset(3.0F, 18.0F, 0.0F));
+        return LayerDefinition.create(mesh, 64, 128);
+    }
+
+    /** Exported from art/ice_golem.bbmodel (Blockbench, Modded Entity). */
+    public static LayerDefinition createIceLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("body", CubeListBuilder.create()
+            .texOffs(0, 0).addBox(-4.0F, -7.0F, -3.0F, 8.0F, 7.0F, 6.0F)
+            .texOffs(0, 34).addBox(-1.0F, -8.0F, 2.5F, 2.0F, 5.0F, 2.0F)
+            .texOffs(27, 34).addBox(-3.0F, -5.0F, -3.5F, 6.0F, 4.0F, 1.0F),
+            PartPose.offset(0.0F, 20.0F, 0.0F));
+        root.addOrReplaceChild("head", CubeListBuilder.create()
+            .texOffs(29, 0).addBox(-3.0F, -6.0F, -3.0F, 6.0F, 6.0F, 6.0F)
+            .texOffs(9, 42).addBox(1.5F, 0.0F, -3.6F, 1.0F, 1.5F, 1.0F, new CubeDeformation(0.05F))
+            .texOffs(0, 42).addBox(-3.0F, -8.0F, -1.0F, 1.5F, 2.0F, 1.5F)
+            .texOffs(42, 34).addBox(1.5F, -8.5F, 0.0F, 1.5F, 2.5F, 1.5F)
+            .texOffs(9, 34).addBox(-1.0F, -10.0F, -1.0F, 2.0F, 4.0F, 2.0F)
+            .texOffs(26, 14).addBox(-3.5F, -6.5F, -3.5F, 7.0F, 1.0F, 7.0F),
+            PartPose.offset(0.0F, 13.0F, 0.0F));
+        root.addOrReplaceChild("right_arm", CubeListBuilder.create()
+            .texOffs(18, 34).addBox(-1.0F, -3.5F, -1.0F, 2.0F, 3.5F, 2.0F)
+            .texOffs(0, 14).addBox(-1.5F, -0.5F, -1.5F, 3.0F, 7.0F, 3.0F)
+            .texOffs(0, 25).addBox(-2.0F, 6.0F, -2.0F, 4.0F, 3.5F, 4.0F),
+            PartPose.offset(-5.5F, 13.5F, 0.0F));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create()
+            .texOffs(51, 34).addBox(-1.0F, -2.5F, -1.0F, 2.0F, 2.5F, 2.0F)
+            .texOffs(13, 14).addBox(-1.5F, -0.5F, -1.5F, 3.0F, 7.0F, 3.0F)
+            .texOffs(17, 25).addBox(-2.0F, 6.0F, -2.0F, 4.0F, 3.5F, 4.0F),
+            PartPose.offset(5.5F, 13.5F, 0.0F));
+        root.addOrReplaceChild("right_leg", CubeListBuilder.create()
+            .texOffs(34, 25).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 4.0F, 3.0F),
+            PartPose.offset(-2.5F, 20.0F, 0.0F));
+        root.addOrReplaceChild("left_leg", CubeListBuilder.create()
+            .texOffs(47, 25).addBox(-1.5F, 0.0F, -1.5F, 3.0F, 4.0F, 3.0F),
+            PartPose.offset(2.5F, 20.0F, 0.0F));
+        return LayerDefinition.create(mesh, 64, 64);
     }
 
     @Override

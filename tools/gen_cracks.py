@@ -10,7 +10,7 @@ import random
 from PIL import Image
 
 ENTITY = os.path.join("src", "main", "resources", "assets", "dirtcheapgolems", "textures", "entity")
-GOLEMS = ["dirt_golem", "sand_golem", "netherrack_golem", "end_stone_golem", "gravel_golem", "basalt_golem"]
+GOLEMS = ["dirt_golem", "sand_golem", "netherrack_golem", "end_stone_golem", "gravel_golem", "basalt_golem", "moss_golem", "cobblestone_golem", "ice_golem", "soul_sand_golem"]
 CRACK = (40, 30, 25, 230)
 
 

@@ -1,3 +1,12 @@
+Dirt Cheap Golems 2.2.0
+=======================
+ - New golem: Moss Golem (Gardener) - uses bone meal on growing farm plants; dries out in the Nether and rainless biomes
+ - New golem: Cobblestone Golem (Taunter) - slow tank that pulls hostile mobs' aggro onto itself
+ - New golem: Ice Golem (Freezer) - Slowness II aura on hostile mobs, freezes still water underfoot; melts in the heat
+ - New golem: Soul Sand Golem (Lookout) - stationary, makes nearby hostile mobs glow; wears out in sunlight
+ - Spawn eggs, config sections, material tags, Blockbench models and GameTests for the four new golems
+ - Version bumped to 2.2.0
+
 Dirt Cheap Golems 2.1.0
 =======================
  - New models: every golem now has its own model and texture, made in Blockbench (sources in art/)

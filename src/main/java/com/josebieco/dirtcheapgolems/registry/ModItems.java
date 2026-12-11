@@ -27,6 +27,10 @@ public final class ModItems {
 
     public static final RegistryObject<Item> GRAVEL_GOLEM_SPAWN_EGG = spawnEgg("gravel_golem_spawn_egg", ModEntities.GRAVEL_GOLEM::get);
     public static final RegistryObject<Item> BASALT_GOLEM_SPAWN_EGG = spawnEgg("basalt_golem_spawn_egg", ModEntities.BASALT_GOLEM::get);
+    public static final RegistryObject<Item> MOSS_GOLEM_SPAWN_EGG = spawnEgg("moss_golem_spawn_egg", ModEntities.MOSS_GOLEM::get);
+    public static final RegistryObject<Item> COBBLESTONE_GOLEM_SPAWN_EGG = spawnEgg("cobblestone_golem_spawn_egg", ModEntities.COBBLESTONE_GOLEM::get);
+    public static final RegistryObject<Item> ICE_GOLEM_SPAWN_EGG = spawnEgg("ice_golem_spawn_egg", ModEntities.ICE_GOLEM::get);
+    public static final RegistryObject<Item> SOUL_SAND_GOLEM_SPAWN_EGG = spawnEgg("soul_sand_golem_spawn_egg", ModEntities.SOUL_SAND_GOLEM::get);
 
     private ModItems() {}
 
@@ -49,6 +53,10 @@ public final class ModItems {
             event.accept(END_STONE_GOLEM_SPAWN_EGG);
             event.accept(GRAVEL_GOLEM_SPAWN_EGG);
             event.accept(BASALT_GOLEM_SPAWN_EGG);
+            event.accept(MOSS_GOLEM_SPAWN_EGG);
+            event.accept(COBBLESTONE_GOLEM_SPAWN_EGG);
+            event.accept(ICE_GOLEM_SPAWN_EGG);
+            event.accept(SOUL_SAND_GOLEM_SPAWN_EGG);
         }
     }
 }

@@ -17,6 +17,10 @@ public final class ModTags {
         public static final TagKey<Block> MATERIAL_END_STONE = material("end_stone");
         public static final TagKey<Block> MATERIAL_GRAVEL = material("gravel");
         public static final TagKey<Block> MATERIAL_BASALT = material("basalt");
+        public static final TagKey<Block> MATERIAL_MOSS = material("moss");
+        public static final TagKey<Block> MATERIAL_COBBLESTONE = material("cobblestone");
+        public static final TagKey<Block> MATERIAL_ICE = material("ice");
+        public static final TagKey<Block> MATERIAL_SOUL_SAND = material("soul_sand");
 
         private Blocks() {}
 

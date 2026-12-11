@@ -8,6 +8,7 @@ Outputs into src/main/resources/assets/dirtcheapgolems/textures/item/:
   end_stone_golem_spawn_egg.png
   gravel_golem_spawn_egg.png
   basalt_golem_spawn_egg.png
+  moss/cobblestone/ice/soul_sand_golem_spawn_egg.png
 """
 import os
 import struct
@@ -262,6 +263,20 @@ BASALT_GRID = """
 ......####......
 """
 
+# --- 7-10. NEW GOLEMS (v2.2): same silhouette as the dirt egg, recoloured per material ---
+def _recolor(outline, mid, shadow, light, bright, eye, stem, leaf, tip, peb, pebs):
+    return {".": (0, 0, 0, 0), "#": outline, "D": mid, "d": shadow, "L": light, "l": bright, "E": eye,
+            "G": stem, "g": leaf, "Y": tip, "P": peb, "p": pebs}
+
+MOSS_COLORS = _recolor((30, 52, 18, 255), (79, 122, 46, 255), (58, 94, 32, 255), (102, 150, 58, 255), (128, 176, 72, 255),
+                       (216, 240, 112, 255), (46, 125, 50, 255), (214, 90, 154, 255), (232, 211, 90, 255), (184, 56, 47, 255), (140, 40, 35, 255))
+COBBLESTONE_COLORS = _recolor((45, 45, 45, 255), (123, 123, 123, 255), (90, 90, 90, 255), (150, 150, 150, 255), (175, 175, 175, 255),
+                              (224, 106, 31, 255), (90, 90, 90, 255), (90, 138, 51, 255), (110, 160, 60, 255), (154, 149, 144, 255), (110, 105, 100, 255))
+ICE_COLORS = _recolor((58, 95, 154, 255), (143, 184, 238, 255), (122, 163, 220, 255), (190, 220, 250, 255), (242, 246, 250, 255),
+                      (233, 251, 255, 255), (168, 220, 255, 255), (168, 220, 255, 255), (220, 245, 255, 255), (242, 246, 250, 255), (200, 215, 235, 255))
+SOUL_SAND_COLORS = _recolor((42, 29, 20, 255), (91, 69, 53, 255), (74, 56, 43, 255), (110, 86, 66, 255), (130, 104, 80, 255),
+                            (95, 232, 240, 255), (58, 63, 74, 255), (95, 232, 240, 255), (180, 250, 255, 255), (60, 44, 32, 255), (42, 29, 20, 255))
+
 ALL_GOLEMS = [
     ("dirt_golem_spawn_egg", DIRT_GRID, DIRT_COLORS),
     ("sand_golem_spawn_egg", SAND_GRID, SAND_COLORS),
@@ -269,6 +284,10 @@ ALL_GOLEMS = [
     ("end_stone_golem_spawn_egg", END_STONE_GRID, END_STONE_COLORS),
     ("gravel_golem_spawn_egg", GRAVEL_GRID, GRAVEL_COLORS),
     ("basalt_golem_spawn_egg", BASALT_GRID, BASALT_COLORS),
+    ("moss_golem_spawn_egg", DIRT_GRID, MOSS_COLORS),
+    ("cobblestone_golem_spawn_egg", DIRT_GRID, COBBLESTONE_COLORS),
+    ("ice_golem_spawn_egg", DIRT_GRID, ICE_COLORS),
+    ("soul_sand_golem_spawn_egg", DIRT_GRID, SOUL_SAND_COLORS),
 ]
 
 def main():
