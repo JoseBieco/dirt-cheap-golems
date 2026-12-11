@@ -241,8 +241,6 @@ O Gradle precisa do JDK 21+ para iniciar; o build usa um toolchain Java 25 (baix
 
 Os modelos e texturas dos golens e do núcleo são feitos no Blockbench (`art/*.bbmodel`); as rachaduras vêm de `python tools/gen_cracks.py`, as texturas dos ovos de `python tools/gen_spawn_egg.py` e o ícone de efeito de `python tools/gen_textures.py`.
 
-Specs de design: [v1](docs/specs/2026-10-09-dirt-cheap-golems-design.md), [v2](docs/specs/2026-10-09-dirt-cheap-golems-v2-design.md), [v2.2](docs/specs/2026-12-11-dirt-cheap-golems-v2.2-design.md)
-
 ## Autor
 
 José Eduardo Saroba Bieco

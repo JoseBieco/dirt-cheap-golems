@@ -241,8 +241,6 @@ Requires JDK 21+ to launch Gradle; the build uses a Java 25 toolchain (downloade
 
 Golem and golem core models and textures are made in Blockbench (`art/*.bbmodel`); crack overlays come from `python tools/gen_cracks.py`, spawn egg textures from `python tools/gen_spawn_egg.py` and the effect icon from `python tools/gen_textures.py`.
 
-Design specs: [v1](docs/specs/2026-10-09-dirt-cheap-golems-design.md), [v2](docs/specs/2026-10-09-dirt-cheap-golems-v2-design.md), [v2.2](docs/specs/2026-12-11-dirt-cheap-golems-v2.2-design.md)
-
 ## Author
 
 José Eduardo Saroba Bieco
