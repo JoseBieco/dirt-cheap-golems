@@ -1,7 +1,7 @@
 """Generates the mod's placeholder effect texture (original procedural art, stdlib only).
 
 Run from the project root:  python tools/gen_textures.py
-Outputs into src/main/resources/assets/dirtcheapgolems/textures/.
+Outputs into common/src/main/resources/assets/dirtcheapgolems/textures/.
 Golem and golem core textures are painted in Blockbench (art/*.bbmodel); their crack overlays come from tools/gen_cracks.py.
 """
 import os
@@ -9,7 +9,7 @@ import random
 import struct
 import zlib
 
-ROOT = os.path.join("src", "main", "resources", "assets", "dirtcheapgolems", "textures")
+ROOT = os.path.join("common", "src", "main", "resources", "assets", "dirtcheapgolems", "textures")
 
 def write_png(path, width, height, pixels):
     """pixels: list of rows, each a list of (r, g, b, a)."""
