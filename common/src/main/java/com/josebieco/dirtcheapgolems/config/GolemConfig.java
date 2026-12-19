@@ -1,99 +1,97 @@
 package com.josebieco.dirtcheapgolems.config;
 
-import net.minecraftforge.common.ForgeConfigSpec;
-
 /**
  * COMMON config (spec §8). Every balancing number of the mod lives here.
  * Getters follow the convention {@code <golem><Key>()}; the "general" section has no prefix.
  */
 public final class GolemConfig {
-    private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
+    private static final ConfigSpec.Builder BUILDER = new ConfigSpec.Builder();
 
     // general
-    private static final ForgeConfigSpec.IntValue PASSIVE_DECAY_TICKS;
-    private static final ForgeConfigSpec.IntValue HOME_RADIUS;
+    private static final ConfigSpec.IntValue PASSIVE_DECAY_TICKS;
+    private static final ConfigSpec.IntValue HOME_RADIUS;
     // dirt
-    private static final ForgeConfigSpec.IntValue DIRT_HARVEST_COST;
-    private static final ForgeConfigSpec.IntValue DIRT_HARVEST_SCAN_INTERVAL;
-    private static final ForgeConfigSpec.IntValue DIRT_HARVEST_SCAN_RADIUS;
-    private static final ForgeConfigSpec.IntValue DIRT_RAIN_DECAY_PER_SECOND;
-    private static final ForgeConfigSpec.DoubleValue DIRT_DROP_CHANCE;
+    private static final ConfigSpec.IntValue DIRT_HARVEST_COST;
+    private static final ConfigSpec.IntValue DIRT_HARVEST_SCAN_INTERVAL;
+    private static final ConfigSpec.IntValue DIRT_HARVEST_SCAN_RADIUS;
+    private static final ConfigSpec.IntValue DIRT_RAIN_DECAY_PER_SECOND;
+    private static final ConfigSpec.DoubleValue DIRT_DROP_CHANCE;
     // sand
-    private static final ForgeConfigSpec.IntValue SAND_TURRET_RANGE;
-    private static final ForgeConfigSpec.IntValue SAND_TURRET_COOLDOWN;
-    private static final ForgeConfigSpec.IntValue SAND_SHOT_COST;
-    private static final ForgeConfigSpec.DoubleValue SAND_DAMAGE;
-    private static final ForgeConfigSpec.IntValue SAND_SLOWNESS_TICKS;
-    private static final ForgeConfigSpec.IntValue SAND_IN_EYES_TICKS;
-    private static final ForgeConfigSpec.DoubleValue SAND_DROP_CHANCE;
+    private static final ConfigSpec.IntValue SAND_TURRET_RANGE;
+    private static final ConfigSpec.IntValue SAND_TURRET_COOLDOWN;
+    private static final ConfigSpec.IntValue SAND_SHOT_COST;
+    private static final ConfigSpec.DoubleValue SAND_DAMAGE;
+    private static final ConfigSpec.IntValue SAND_SLOWNESS_TICKS;
+    private static final ConfigSpec.IntValue SAND_IN_EYES_TICKS;
+    private static final ConfigSpec.DoubleValue SAND_DROP_CHANCE;
     // netherrack
-    private static final ForgeConfigSpec.IntValue NETHERRACK_LIGHT_LEVEL;
-    private static final ForgeConfigSpec.IntValue NETHERRACK_KAMIKAZE_RANGE;
-    private static final ForgeConfigSpec.IntValue NETHERRACK_FUSE_TICKS;
-    private static final ForgeConfigSpec.DoubleValue NETHERRACK_BLAST_RADIUS;
-    private static final ForgeConfigSpec.DoubleValue NETHERRACK_BLAST_DAMAGE;
-    private static final ForgeConfigSpec.IntValue NETHERRACK_BURN_SECONDS;
-    private static final ForgeConfigSpec.IntValue NETHERRACK_BLAST_COST;
-    private static final ForgeConfigSpec.BooleanValue NETHERRACK_BLAST_HURTS_PLAYERS;
-    private static final ForgeConfigSpec.DoubleValue NETHERRACK_DROP_CHANCE;
+    private static final ConfigSpec.IntValue NETHERRACK_LIGHT_LEVEL;
+    private static final ConfigSpec.IntValue NETHERRACK_KAMIKAZE_RANGE;
+    private static final ConfigSpec.IntValue NETHERRACK_FUSE_TICKS;
+    private static final ConfigSpec.DoubleValue NETHERRACK_BLAST_RADIUS;
+    private static final ConfigSpec.DoubleValue NETHERRACK_BLAST_DAMAGE;
+    private static final ConfigSpec.IntValue NETHERRACK_BURN_SECONDS;
+    private static final ConfigSpec.IntValue NETHERRACK_BLAST_COST;
+    private static final ConfigSpec.BooleanValue NETHERRACK_BLAST_HURTS_PLAYERS;
+    private static final ConfigSpec.DoubleValue NETHERRACK_DROP_CHANCE;
 
     // end_stone
-    private static final ForgeConfigSpec.IntValue END_STONE_LINK_RANGE;
-    private static final ForgeConfigSpec.IntValue END_STONE_ITEMS_PER_INTEGRITY;
-    private static final ForgeConfigSpec.DoubleValue END_STONE_PICKUP_RANGE;
-    private static final ForgeConfigSpec.DoubleValue END_STONE_FLY_SPEED;
-    private static final ForgeConfigSpec.DoubleValue END_STONE_DROP_CHANCE;
+    private static final ConfigSpec.IntValue END_STONE_LINK_RANGE;
+    private static final ConfigSpec.IntValue END_STONE_ITEMS_PER_INTEGRITY;
+    private static final ConfigSpec.DoubleValue END_STONE_PICKUP_RANGE;
+    private static final ConfigSpec.DoubleValue END_STONE_FLY_SPEED;
+    private static final ConfigSpec.DoubleValue END_STONE_DROP_CHANCE;
 
     // gravel
-    private static final ForgeConfigSpec.IntValue GRAVEL_ARTILLERY_RANGE;
-    private static final ForgeConfigSpec.IntValue GRAVEL_ARTILLERY_COOLDOWN;
-    private static final ForgeConfigSpec.IntValue GRAVEL_SHOT_COST;
-    private static final ForgeConfigSpec.DoubleValue GRAVEL_SHARD_DAMAGE;
-    private static final ForgeConfigSpec.IntValue GRAVEL_SLOWNESS_TICKS;
-    private static final ForgeConfigSpec.DoubleValue GRAVEL_LEAP_TRIGGER_RANGE;
-    private static final ForgeConfigSpec.IntValue GRAVEL_LEAP_BELOW_HORIZONTAL;
-    private static final ForgeConfigSpec.IntValue GRAVEL_LEAP_BELOW_DEPTH;
-    private static final ForgeConfigSpec.DoubleValue GRAVEL_LEAP_IMPACT_DAMAGE;
-    private static final ForgeConfigSpec.IntValue GRAVEL_LEAP_BLOCKS;
-    private static final ForgeConfigSpec.BooleanValue GRAVEL_LEAP_PLACES_BLOCKS;
-    private static final ForgeConfigSpec.DoubleValue GRAVEL_DROP_CHANCE;
+    private static final ConfigSpec.IntValue GRAVEL_ARTILLERY_RANGE;
+    private static final ConfigSpec.IntValue GRAVEL_ARTILLERY_COOLDOWN;
+    private static final ConfigSpec.IntValue GRAVEL_SHOT_COST;
+    private static final ConfigSpec.DoubleValue GRAVEL_SHARD_DAMAGE;
+    private static final ConfigSpec.IntValue GRAVEL_SLOWNESS_TICKS;
+    private static final ConfigSpec.DoubleValue GRAVEL_LEAP_TRIGGER_RANGE;
+    private static final ConfigSpec.IntValue GRAVEL_LEAP_BELOW_HORIZONTAL;
+    private static final ConfigSpec.IntValue GRAVEL_LEAP_BELOW_DEPTH;
+    private static final ConfigSpec.DoubleValue GRAVEL_LEAP_IMPACT_DAMAGE;
+    private static final ConfigSpec.IntValue GRAVEL_LEAP_BLOCKS;
+    private static final ConfigSpec.BooleanValue GRAVEL_LEAP_PLACES_BLOCKS;
+    private static final ConfigSpec.DoubleValue GRAVEL_DROP_CHANCE;
     // basalt
-    private static final ForgeConfigSpec.DoubleValue BASALT_FOLLOW_DISTANCE;
-    private static final ForgeConfigSpec.IntValue BASALT_MAX_FOLLOW_DISTANCE;
-    private static final ForgeConfigSpec.IntValue BASALT_THREAT_RANGE;
-    private static final ForgeConfigSpec.DoubleValue BASALT_MAGNET_RADIUS;
-    private static final ForgeConfigSpec.IntValue BASALT_ARROW_COST;
-    private static final ForgeConfigSpec.IntValue BASALT_SMALL_FIREBALL_COST;
-    private static final ForgeConfigSpec.IntValue BASALT_LARGE_FIREBALL_COST;
-    private static final ForgeConfigSpec.IntValue BASALT_OTHER_PROJECTILE_COST;
-    private static final ForgeConfigSpec.IntValue BASALT_MELEE_HIT_COST;
-    private static final ForgeConfigSpec.DoubleValue BASALT_DROP_CHANCE;
+    private static final ConfigSpec.DoubleValue BASALT_FOLLOW_DISTANCE;
+    private static final ConfigSpec.IntValue BASALT_MAX_FOLLOW_DISTANCE;
+    private static final ConfigSpec.IntValue BASALT_THREAT_RANGE;
+    private static final ConfigSpec.DoubleValue BASALT_MAGNET_RADIUS;
+    private static final ConfigSpec.IntValue BASALT_ARROW_COST;
+    private static final ConfigSpec.IntValue BASALT_SMALL_FIREBALL_COST;
+    private static final ConfigSpec.IntValue BASALT_LARGE_FIREBALL_COST;
+    private static final ConfigSpec.IntValue BASALT_OTHER_PROJECTILE_COST;
+    private static final ConfigSpec.IntValue BASALT_MELEE_HIT_COST;
+    private static final ConfigSpec.DoubleValue BASALT_DROP_CHANCE;
     // moss
-    private static final ForgeConfigSpec.IntValue MOSS_BONEMEAL_INTERVAL;
-    private static final ForgeConfigSpec.IntValue MOSS_BONEMEAL_COST;
-    private static final ForgeConfigSpec.IntValue MOSS_SCAN_RADIUS;
-    private static final ForgeConfigSpec.IntValue MOSS_DRY_DECAY_PER_SECOND;
-    private static final ForgeConfigSpec.DoubleValue MOSS_DROP_CHANCE;
+    private static final ConfigSpec.IntValue MOSS_BONEMEAL_INTERVAL;
+    private static final ConfigSpec.IntValue MOSS_BONEMEAL_COST;
+    private static final ConfigSpec.IntValue MOSS_SCAN_RADIUS;
+    private static final ConfigSpec.IntValue MOSS_DRY_DECAY_PER_SECOND;
+    private static final ConfigSpec.DoubleValue MOSS_DROP_CHANCE;
     // cobblestone
-    private static final ForgeConfigSpec.IntValue COBBLESTONE_TAUNT_RANGE;
-    private static final ForgeConfigSpec.IntValue COBBLESTONE_TAUNT_COST;
-    private static final ForgeConfigSpec.IntValue COBBLESTONE_MELEE_HIT_COST;
-    private static final ForgeConfigSpec.DoubleValue COBBLESTONE_DROP_CHANCE;
+    private static final ConfigSpec.IntValue COBBLESTONE_TAUNT_RANGE;
+    private static final ConfigSpec.IntValue COBBLESTONE_TAUNT_COST;
+    private static final ConfigSpec.IntValue COBBLESTONE_MELEE_HIT_COST;
+    private static final ConfigSpec.DoubleValue COBBLESTONE_DROP_CHANCE;
     // ice
-    private static final ForgeConfigSpec.IntValue ICE_AURA_RANGE;
-    private static final ForgeConfigSpec.IntValue ICE_SLOWNESS_TICKS;
-    private static final ForgeConfigSpec.IntValue ICE_PULSE_COST;
-    private static final ForgeConfigSpec.IntValue ICE_FREEZE_RADIUS;
-    private static final ForgeConfigSpec.IntValue ICE_HEAT_DECAY_PER_SECOND;
-    private static final ForgeConfigSpec.IntValue ICE_FIRE_DECAY_PER_SECOND;
-    private static final ForgeConfigSpec.DoubleValue ICE_DROP_CHANCE;
+    private static final ConfigSpec.IntValue ICE_AURA_RANGE;
+    private static final ConfigSpec.IntValue ICE_SLOWNESS_TICKS;
+    private static final ConfigSpec.IntValue ICE_PULSE_COST;
+    private static final ConfigSpec.IntValue ICE_FREEZE_RADIUS;
+    private static final ConfigSpec.IntValue ICE_HEAT_DECAY_PER_SECOND;
+    private static final ConfigSpec.IntValue ICE_FIRE_DECAY_PER_SECOND;
+    private static final ConfigSpec.DoubleValue ICE_DROP_CHANCE;
     // soul_sand
-    private static final ForgeConfigSpec.IntValue SOUL_SAND_WATCH_RANGE;
-    private static final ForgeConfigSpec.IntValue SOUL_SAND_WATCH_INTERVAL;
-    private static final ForgeConfigSpec.IntValue SOUL_SAND_GLOWING_TICKS;
-    private static final ForgeConfigSpec.IntValue SOUL_SAND_PULSE_COST;
-    private static final ForgeConfigSpec.IntValue SOUL_SAND_SUN_DECAY_PER_SECOND;
-    private static final ForgeConfigSpec.DoubleValue SOUL_SAND_DROP_CHANCE;
+    private static final ConfigSpec.IntValue SOUL_SAND_WATCH_RANGE;
+    private static final ConfigSpec.IntValue SOUL_SAND_WATCH_INTERVAL;
+    private static final ConfigSpec.IntValue SOUL_SAND_GLOWING_TICKS;
+    private static final ConfigSpec.IntValue SOUL_SAND_PULSE_COST;
+    private static final ConfigSpec.IntValue SOUL_SAND_SUN_DECAY_PER_SECOND;
+    private static final ConfigSpec.DoubleValue SOUL_SAND_DROP_CHANCE;
 
     static {
         BUILDER.push("general");
@@ -202,7 +200,7 @@ public final class GolemConfig {
         BUILDER.pop();
     }
 
-    public static final ForgeConfigSpec SPEC = BUILDER.build();
+    public static final ConfigSpec SPEC = BUILDER.build();
 
     private GolemConfig() {}
 
