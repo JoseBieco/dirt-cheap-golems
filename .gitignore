@@ -27,3 +27,6 @@ forge*changelog.txt
 
 # datagen run directory
 run-data
+
+# multiloader run directories
+runs

@@ -33,7 +33,15 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build
 
-      - name: Upload Release Asset
+      # Each GameTest server exits with the number of failed tests, so a failure stops the release here.
+      - name: GameTests on Forge, NeoForge and Fabric
+        run: ./gradlew --no-parallel :forge:runGameTestServer :neoforge:runGameTestServer :fabric:runGameTestServer
+
+      - name: Upload Release Assets
         uses: softprops/action-gh-release@v2
         with:
-          files: build/libs/*.jar
+          fail_on_unmatched_files: true
+          files: |
+            forge/build/libs/*.jar
+            neoforge/build/libs/*.jar
+            fabric/build/libs/*.jar

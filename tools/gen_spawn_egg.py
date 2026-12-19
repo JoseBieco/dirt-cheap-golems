@@ -1,7 +1,7 @@
 """Generates custom, mob-styled spawn egg textures (Minecraft 1.21.5+ style).
 
 Run from the project root:  python tools/gen_spawn_egg.py
-Outputs into src/main/resources/assets/dirtcheapgolems/textures/item/:
+Outputs into common/src/main/resources/assets/dirtcheapgolems/textures/item/:
   dirt_golem_spawn_egg.png
   sand_golem_spawn_egg.png
   netherrack_golem_spawn_egg.png
@@ -14,7 +14,7 @@ import os
 import struct
 import zlib
 
-OUT = os.path.join("src", "main", "resources", "assets", "dirtcheapgolems", "textures", "item")
+OUT = os.path.join("common", "src", "main", "resources", "assets", "dirtcheapgolems", "textures", "item")
 
 def write_png(path, pixels_2d, scale=1):
     h = len(pixels_2d)
