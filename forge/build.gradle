@@ -1,0 +1,48 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.minecraftforge.gradle'
+}
+
+minecraft {
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+
+            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            // Dev runs only: registers the mod's GameTest functions (see DirtCheapGolems.init).
+            systemProperty 'dirtcheapgolems.gametests', 'true'
+
+            // Java 25 warns when Forge's UnsafeHacks uses sun.misc.Unsafe; allow it explicitly.
+            jvmArgs '--sun-misc-unsafe-memory-access=allow'
+        }
+
+        register('client')
+
+        register('server') {
+            args '--nogui'
+        }
+
+        register('gameTestServer')
+
+        register('data') {
+            workingDir = layout.projectDirectory.dir('run-data')
+            // Generated lang and test instances are shared by every loader: they live in common.
+            args '--mod', mod_id, '--all',
+                '--output', project(':common').layout.projectDirectory.dir('src/generated/resources'),
+                '--existing', project(':common').layout.projectDirectory.dir('src/main/resources')
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${forge_version}")
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+}
