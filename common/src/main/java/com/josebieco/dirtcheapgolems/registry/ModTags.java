@@ -4,10 +4,18 @@ import com.josebieco.dirtcheapgolems.DirtCheapGolems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
 
 public final class ModTags {
     private ModTags() {}
+
+    /** Convention tags shared by Forge, NeoForge and Fabric. */
+    public static final class EntityTypes {
+        public static final TagKey<EntityType<?>> BOSSES = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("c", "bosses"));
+
+        private EntityTypes() {}
+    }
 
     /** Golem material tags (spec §5.3). Modpacks may change them via datapack. */
     public static final class Blocks {

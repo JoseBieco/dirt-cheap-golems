@@ -206,7 +206,7 @@ public abstract class AbstractCheapGolem extends AbstractGolem {
     /** Death by health 0 crumbles instead of the vanilla death animation and loot. */
     @Override
     public void die(DamageSource source) {
-        if (net.minecraftforge.event.ForgeEventFactory.onLivingDeath(this, source)) return;
+        if (com.josebieco.dirtcheapgolems.platform.Services.PLATFORM.fireLivingDeath(this, source)) return;
         if (this.isRemoved() || this.dead) return;
         this.handleKillingBlow();
         crumble();

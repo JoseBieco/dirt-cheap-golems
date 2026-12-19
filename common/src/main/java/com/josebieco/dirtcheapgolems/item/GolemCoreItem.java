@@ -2,6 +2,7 @@ package com.josebieco.dirtcheapgolems.item;
 
 import com.josebieco.dirtcheapgolems.entity.AbstractCheapGolem;
 import com.josebieco.dirtcheapgolems.golem.GolemActivation;
+import com.josebieco.dirtcheapgolems.platform.Services;
 import com.josebieco.dirtcheapgolems.registry.ModDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -19,7 +20,6 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
@@ -48,10 +48,9 @@ public class GolemCoreItem extends Item {
         }
     }
 
-    /** Whether the block at {@code pos} exposes an item handler (a linkable container). */
+    /** Whether the block at {@code pos} exposes an item inventory (a linkable container). */
     public static boolean hasInventory(Level level, BlockPos pos) {
-        var blockEntity = level.getBlockEntity(pos);
-        return blockEntity != null && blockEntity.getCapability(ForgeCapabilities.ITEM_HANDLER).isPresent();
+        return Services.PLATFORM.itemStorage(level, pos) != null;
     }
 
     @Override

@@ -1,38 +1,46 @@
 package com.josebieco.dirtcheapgolems.client;
 
-import com.josebieco.dirtcheapgolems.DirtCheapGolems;
 import com.josebieco.dirtcheapgolems.entity.BasaltGolem;
 import com.josebieco.dirtcheapgolems.entity.EndStoneGolem;
 import com.josebieco.dirtcheapgolems.entity.GravelGolem;
 import com.josebieco.dirtcheapgolems.entity.NetherrackGolem;
 import com.josebieco.dirtcheapgolems.registry.ModEntities;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 
-/** Client-only registrations. Only loaded on {@link Dist#CLIENT}; common code never references this package. */
-@Mod.EventBusSubscriber(modid = DirtCheapGolems.MOD_ID, value = Dist.CLIENT)
+import java.util.function.BiConsumer;
+import java.util.function.Supplier;
+
+/**
+ * Client-only registrations, called by each loader's client entry point.
+ * Only loaded on the client; common code never references this package.
+ */
 public final class ClientSetup {
     private ClientSetup() {}
 
-    @SubscribeEvent
-    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(CheapGolemModel.DIRT, CheapGolemModel::createDirtLayer);
-        event.registerLayerDefinition(CheapGolemModel.SAND, CheapGolemModel::createSandLayer);
-        event.registerLayerDefinition(CheapGolemModel.NETHERRACK, CheapGolemModel::createNetherrackLayer);
-        event.registerLayerDefinition(CheapGolemModel.END_STONE, CheapGolemModel::createEndStoneLayer);
-        event.registerLayerDefinition(CheapGolemModel.GRAVEL, CheapGolemModel::createGravelLayer);
-        event.registerLayerDefinition(CheapGolemModel.BASALT, CheapGolemModel::createBasaltLayer);
-        event.registerLayerDefinition(CheapGolemModel.MOSS, CheapGolemModel::createMossLayer);
-        event.registerLayerDefinition(CheapGolemModel.COBBLESTONE, CheapGolemModel::createCobblestoneLayer);
-        event.registerLayerDefinition(CheapGolemModel.ICE, CheapGolemModel::createIceLayer);
-        event.registerLayerDefinition(CheapGolemModel.SOUL_SAND, CheapGolemModel::createSoulSandLayer);
+    /** Matches Forge's and NeoForge's {@code registerEntityRenderer} and Fabric's {@code EntityRendererRegistry.register}. */
+    public interface RendererSink {
+        <T extends Entity> void registerEntityRenderer(EntityType<? extends T> type, EntityRendererProvider<T> provider);
     }
 
-    @SubscribeEvent
-    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    public static void registerLayers(BiConsumer<ModelLayerLocation, Supplier<LayerDefinition>> event) {
+        event.accept(CheapGolemModel.DIRT, CheapGolemModel::createDirtLayer);
+        event.accept(CheapGolemModel.SAND, CheapGolemModel::createSandLayer);
+        event.accept(CheapGolemModel.NETHERRACK, CheapGolemModel::createNetherrackLayer);
+        event.accept(CheapGolemModel.END_STONE, CheapGolemModel::createEndStoneLayer);
+        event.accept(CheapGolemModel.GRAVEL, CheapGolemModel::createGravelLayer);
+        event.accept(CheapGolemModel.BASALT, CheapGolemModel::createBasaltLayer);
+        event.accept(CheapGolemModel.MOSS, CheapGolemModel::createMossLayer);
+        event.accept(CheapGolemModel.COBBLESTONE, CheapGolemModel::createCobblestoneLayer);
+        event.accept(CheapGolemModel.ICE, CheapGolemModel::createIceLayer);
+        event.accept(CheapGolemModel.SOUL_SAND, CheapGolemModel::createSoulSandLayer);
+    }
+
+    public static void registerRenderers(RendererSink event) {
         event.registerEntityRenderer(ModEntities.DIRT_GOLEM.get(),
             context -> new CheapGolemRenderer<>(context, CheapGolemModel.DIRT, "dirt_golem"));
         event.registerEntityRenderer(ModEntities.SAND_GOLEM.get(),

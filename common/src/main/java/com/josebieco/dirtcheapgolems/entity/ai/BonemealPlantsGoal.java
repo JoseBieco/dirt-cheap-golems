@@ -120,7 +120,7 @@ public class BonemealPlantsGoal extends Goal {
         if (!(golem.level() instanceof ServerLevel level)) return;
         // Revalidate: the plant may have grown or been harvested meanwhile. No cost then.
         if (!isGrowingPlant(level, pos)) return;
-        if (BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), level, pos, null)) {
+        if (BoneMealItem.growCrop(new ItemStack(Items.BONE_MEAL), level, pos)) {
             level.levelEvent(1505, pos, 15); // bone meal particles, as when a player uses it
             golem.consumeIntegrity(GolemConfig.mossBonemealCost());
         }

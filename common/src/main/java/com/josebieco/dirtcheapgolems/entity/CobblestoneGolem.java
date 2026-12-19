@@ -1,6 +1,7 @@
 package com.josebieco.dirtcheapgolems.entity;
 
 import com.josebieco.dirtcheapgolems.config.GolemConfig;
+import com.josebieco.dirtcheapgolems.registry.ModTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -13,7 +14,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.Tags;
 
 /** "Provocador" (spec 2.2): a slow tank that pulls the aggro of nearby hostile mobs onto itself. Never attacks. */
 public class CobblestoneGolem extends AbstractCheapGolem {
@@ -37,7 +37,7 @@ public class CobblestoneGolem extends AbstractCheapGolem {
         if (++tauntTicks < 20) return;
         tauntTicks = 0;
         for (var mob : hostilesWithin(GolemConfig.cobblestoneTauntRange())) {
-            if (mob.getTarget() == this || mob.is(Tags.EntityTypes.BOSSES)) continue;
+            if (mob.getTarget() == this || mob.is(ModTags.EntityTypes.BOSSES)) continue;
             mob.setTarget(this);
             consumeIntegrity(GolemConfig.cobblestoneTauntCost());
             if (this.isRemoved()) return;

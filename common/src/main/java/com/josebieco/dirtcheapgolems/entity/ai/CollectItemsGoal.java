@@ -2,6 +2,8 @@ package com.josebieco.dirtcheapgolems.entity.ai;
 
 import com.josebieco.dirtcheapgolems.config.GolemConfig;
 import com.josebieco.dirtcheapgolems.entity.EndStoneGolem;
+import com.josebieco.dirtcheapgolems.platform.Platform.ItemStorage;
+import com.josebieco.dirtcheapgolems.platform.Services;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -12,8 +14,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.items.IItemHandler;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Comparator;
@@ -100,13 +100,13 @@ public class CollectItemsGoal extends Goal {
         if (target != null) golem.getNavigation().moveTo(target.getX(), target.getY(), target.getZ(), speed);
     }
 
-    private @Nullable ItemEntity findTarget(ServerLevel level, IItemHandler handler) {
+    private @Nullable ItemEntity findTarget(ServerLevel level, ItemStorage handler) {
         BlockPos center = golem.getHomePos() != null ? golem.getHomePos() : golem.blockPosition();
         double radius = golem.effectiveHomeRadius();
         AABB area = new AABB(center).inflate(radius);
         return level.getEntitiesOfClass(ItemEntity.class, area, item ->
                 item.isAlive() && !item.hasPickUpDelay() && item.distanceToSqr(Vec3.atCenterOf(center)) <= radius * radius
-                    && insert(handler, item.getItem(), true).getCount() < item.getItem().getCount())
+                    && handler.insert(item.getItem(), true).getCount() < item.getItem().getCount())
             .stream().min(Comparator.comparingDouble(golem::distanceToSqr)).orElse(null);
     }
 
@@ -116,7 +116,7 @@ public class CollectItemsGoal extends Goal {
         var handler = handlerAt(level, link.pos());
         if (handler == null) return;
         ItemStack stack = item.getItem();
-        ItemStack remaining = insert(handler, stack, false);
+        ItemStack remaining = handler.insert(stack, false);
         int inserted = stack.getCount() - remaining.getCount();
         if (inserted <= 0) return;
         Vec3 from = item.position();
@@ -139,17 +139,7 @@ public class CollectItemsGoal extends Goal {
         if (cost > 0) golem.consumeIntegrity(cost);
     }
 
-    private static @Nullable IItemHandler handlerAt(ServerLevel level, BlockPos pos) {
-        var blockEntity = level.getBlockEntity(pos);
-        if (blockEntity == null) return null;
-        return blockEntity.getCapability(ForgeCapabilities.ITEM_HANDLER).orElse(null);
-    }
-
-    /** Inserts into every slot of the handler (a double chest capability is already the combined inventory). */
-    static ItemStack insert(IItemHandler handler, ItemStack stack, boolean simulate) {
-        ItemStack remaining = stack.copy();
-        for (int slot = 0; slot < handler.getSlots() && !remaining.isEmpty(); slot++)
-            remaining = handler.insertItem(slot, remaining, simulate);
-        return remaining;
+    private static @Nullable ItemStorage handlerAt(ServerLevel level, BlockPos pos) {
+        return Services.PLATFORM.itemStorage(level, pos);
     }
 }

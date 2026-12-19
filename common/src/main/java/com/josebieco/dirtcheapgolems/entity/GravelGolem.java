@@ -1,6 +1,7 @@
 package com.josebieco.dirtcheapgolems.entity;
 
 import com.josebieco.dirtcheapgolems.config.GolemConfig;
+import com.josebieco.dirtcheapgolems.platform.Services;
 import com.josebieco.dirtcheapgolems.entity.ai.GravelArtilleryGoal;
 import com.josebieco.dirtcheapgolems.entity.ai.GravelLeapGoal;
 import com.josebieco.dirtcheapgolems.entity.ai.LowestFirstTargetGoal;
@@ -14,7 +15,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraftforge.event.ForgeEventFactory;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -69,7 +69,7 @@ public class GravelGolem extends AbstractCheapGolem {
         if (!(this.level() instanceof ServerLevel level) || this.isRemoved()) return;
         target.hurtServer(level, level.damageSources().mobAttack(this), (float) GolemConfig.gravelLeapImpactDamage());
         int blocks = GolemConfig.gravelLeapBlocks();
-        if (GolemConfig.gravelLeapPlacesBlocks() && ForgeEventFactory.getMobGriefingEvent(level, this)) {
+        if (GolemConfig.gravelLeapPlacesBlocks() && Services.PLATFORM.canMobGrief(level, this)) {
             // Falling blocks do not collide with mobs: gravel dropped from above the head settles in the feet
             // block and the one stacked on top of it in the eye block, which is what actually suffocates.
             BlockPos head = headPos(target);

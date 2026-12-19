@@ -48,8 +48,10 @@ public class DirtGolem extends AbstractCheapGolem {
             consumeIntegrity(rate);
     }
 
-    /** Never turns farmland back into dirt, whether walking or falling on it. */
-    @Override
+    /**
+     * Never turns farmland back into dirt, whether walking or falling on it. Overrides the Forge/NeoForge entity
+     * extension (no {@code @Override}: vanilla has no such method, and its own size check already spares this golem).
+     */
     public boolean canTrample(ServerLevel level, BlockState state, BlockPos pos, double fallDistance) {
         return false;
     }
