@@ -6,7 +6,7 @@
 
 > Transforme os blocos que ninguém quer (terra, areia, netherrack, cascalho, basalto, end stone, musgo, pedregulho, neve, areia das almas) em pequenos golems servos. Eles trabalham, se desgastam, e você constrói mais.
 
-**Minecraft 26.3 · Forge 66.0.9 · v2.2.0**
+**Minecraft 26.3 · Forge 66.0.9 · NeoForge 26.3.0.119 · Fabric (Fabric API 0.170.0) · v2.2.0**
 
 Todo mundo de sobrevivência acaba com baús cheios de terra, areia, netherrack, cascalho, basalto, pedra do End, pedregulho, neve, musgo e areia das almas. O Dirt Cheap Golems dá um emprego a esses blocos: dois blocos e um núcleo barato viram um pequeno golem que cuida da plantação, defende, ilumina, desacelera, provoca ou vigia a sua base. O porém: **os golems são descartáveis**. Eles se desgastam ao trabalhar, com o passar do tempo e quando o clima não ajuda, e por isso você sempre volta a precisar de mais blocos.
 
@@ -229,15 +229,28 @@ Quais blocos criam cada golem é definido por tags de bloco, alteráveis por dat
 
 O Gradle precisa do JDK 21+ para iniciar; o build usa um toolchain Java 25 (baixado automaticamente). No Windows, use `gradlew.bat`.
 
+O projeto é multiloader, com um módulo Gradle para cada parte:
+
+| Módulo | Conteúdo |
+|---|---|
+| `common` | Toda a lógica do jogo, assets, dados e os GameTests, usando só o Minecraft vanilla (sem API de loader) |
+| `forge` | Ponto de entrada do Forge, `ForgePlatform` e datagen |
+| `neoforge` | Ponto de entrada do NeoForge e `NeoForgePlatform` |
+| `fabric` | Pontos de entrada do Fabric e `FabricPlatform` |
+
+O que o código comum precisa do loader (registro, pasta de config, inventários, mob griefing, evento de morte) passa por `common/.../platform/Platform.java`. A config é um arquivo TOML do próprio mod (`config/dirtcheapgolems-common.toml`), no mesmo formato que o Forge usava, então arquivos existentes mantêm os valores.
+
 | Comando | O que faz |
 |---|---|
-| `gradlew build` | Compila e gera o jar |
-| `gradlew test` | Testes JUnit (lógica pura) |
-| `gradlew runData` | Datagen: traduções e instâncias de GameTest em `src/generated/resources` |
-| `gradlew runGameTestServer` | Roda todos os GameTests num servidor dedicado; sai com erro se algum falhar |
-| `gradlew runClient` / `gradlew runServer` | Cliente / servidor dedicado de desenvolvimento |
+| `gradlew build` | Compila e gera um jar por loader em `forge/build/libs`, `neoforge/build/libs`, `fabric/build/libs` |
+| `gradlew :common:test` | Testes JUnit (lógica pura) |
+| `gradlew :forge:runData` | Datagen: traduções e instâncias de GameTest em `common/src/generated/resources` |
+| `gradlew :<loader>:runGameTestServer` | Roda todos os GameTests num servidor dedicado daquele loader; sai com erro se algum falhar |
+| `gradlew :<loader>:runClient` / `gradlew :<loader>:runServer` | Cliente / servidor dedicado de desenvolvimento (`forge`, `neoforge` ou `fabric`) |
 
-**Rode `gradlew runData` antes de `runGameTestServer` sempre que um GameTest for criado ou renomeado.** Veja [`gametest/README.md`](src/main/java/com/josebieco/dirtcheapgolems/gametest/README.md) para entender como os testes são registrados.
+Os mesmos GameTests rodam nos três loaders. **Rode `gradlew :forge:runData` antes dos servidores de GameTest sempre que um GameTest for criado ou renomeado.** Veja [`gametest/README.md`](common/src/main/java/com/josebieco/dirtcheapgolems/gametest/README.md) para entender como os testes são registrados.
+
+Releases: publicar uma release no GitHub (ou enviar uma tag `v*`) dispara `.github/workflows/release.yml`, que compila, roda os GameTests nos três loaders e anexa os jars de Forge, NeoForge e Fabric à release.
 
 Os modelos e texturas dos golens e do núcleo são feitos no Blockbench (`art/*.bbmodel`); as rachaduras vêm de `python tools/gen_cracks.py`, as texturas dos ovos de `python tools/gen_spawn_egg.py` e o ícone de efeito de `python tools/gen_textures.py`.
 
